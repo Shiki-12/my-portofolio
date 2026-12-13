@@ -452,6 +452,7 @@
     const viewport = document.getElementById('about-slider-viewport');
     const track = document.getElementById('about-slider-track');
     const slideFav = document.getElementById('about-slide-favorite');
+    const controlsWrap = document.getElementById('about-controls');
     const prevBtn = document.getElementById('about-prev-btn');
     const nextBtn = document.getElementById('about-next-btn');
     const dotsWrap = document.getElementById('about-dots');
@@ -462,6 +463,7 @@
     if (!isEnabled) {
       if (shell) shell.classList.add('is-single');
       if (slideFav) slideFav.hidden = true;
+      if (controlsWrap) controlsWrap.hidden = true;
       if (prevBtn) prevBtn.hidden = true;
       if (nextBtn) nextBtn.hidden = true;
       if (dotsWrap) dotsWrap.hidden = true;

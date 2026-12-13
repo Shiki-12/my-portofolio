@@ -1363,8 +1363,32 @@ body.is-loading .hero-wave {
   width: 100%;
   display: grid;
   grid-template-columns: 1.3fr 0.9fr;
-  gap: 32px;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "head visual"
+    "body visual";
+  column-gap: 32px;
+  row-gap: 0;
   align-items: center;
+}
+
+.about-head-group {
+  grid-area: head;
+  align-self: end;
+}
+
+.about-body-group {
+  grid-area: body;
+  align-self: start;
+}
+
+.about-visual {
+  grid-area: visual;
+  align-self: center;
+}
+
+.about-controls {
+  display: contents;
 }
 
 .about-arrow {
@@ -2517,9 +2541,17 @@ body.is-loading .hero-wave {
     grid-column: span 6;
   }
 
-  .about-grid,
   .contact-card {
     grid-template-columns: 1fr;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "head"
+      "body"
+      "visual";
+    row-gap: 20px;
   }
 
   .sticker-skills,
@@ -2635,27 +2667,156 @@ body.is-loading .hero-wave {
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 768px) {
   .about-slide {
-    padding: 26px 42px 44px;
+    padding: 20px 18px 8px;
   }
 
   .about-slider-shell.is-single .about-slide {
-    padding: 26px 20px 22px;
+    padding: 20px 18px 20px;
   }
 
-  .about-arrow {
-    width: 30px;
-    height: 30px;
-    font-size: 14px;
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr) 96px;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "head visual"
+      "body body";
+    column-gap: 14px;
+    row-gap: 10px;
+    align-items: center;
   }
 
-  .about-arrow-prev {
-    left: 6px;
+  .about-slide .reveal-slide-left,
+  .about-slide .reveal-slide-right {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
-  .about-arrow-next {
+  .about-head-group .section-eyebrow {
+    font-size: 11px;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+  }
+
+  .about-head-group .section-title {
+    font-size: clamp(20px, 5.4vw, 25px);
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+
+  .about-head-group .section-subtitle {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .about-visual {
+    justify-self: end;
+    align-self: center;
+  }
+
+  .about-frame {
+    width: 96px;
+    height: 96px;
+    border-radius: 18px;
+    aspect-ratio: 1 / 1;
+  }
+
+  .about-frame img {
+    object-position: center 22%;
+  }
+
+  .about-paragraphs {
+    margin: 2px 0 10px;
+    gap: 6px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .about-slide .fun-facts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .about-slide .fun-fact-card {
+    padding: 8px 10px;
+    border-radius: 12px;
+  }
+
+  .about-slide .fun-fact-label {
+    font-size: 10.5px;
+    line-height: 1.2;
+  }
+
+  .about-slide .fun-fact-value {
+    font-size: 13px;
+    line-height: 1.28;
+    margin-top: 2px;
+  }
+
+  .about-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 4px 16px 14px;
+  }
+
+  .about-controls .about-arrow {
+    position: static;
+    transform: none;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .about-controls .about-arrow:hover {
+    transform: scale(1.04);
+  }
+
+  .about-controls .about-dots {
+    position: static;
+    transform: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .about-controls .about-dot {
+    width: 32px;
+    height: 44px;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-controls .about-dot::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: #bee5e8;
+    transition: width 0.24s ease, background-color 0.24s ease;
+  }
+
+  .about-controls .about-dot.active {
+    width: 44px;
+    background: transparent;
+  }
+
+  .about-controls .about-dot.active::after {
+    width: 26px;
+    background: #17575b;
+  }
+
+  .sticker-about,
+  .sticker-about-her {
+    top: -24px;
     right: 6px;
+    width: 52px;
   }
 }
 

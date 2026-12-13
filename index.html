@@ -600,39 +600,24 @@
           loading="lazy"
         />
 
-        <button
-          id="about-prev-btn"
-          type="button"
-          class="about-arrow about-arrow-prev"
-          aria-label="Previous About slide"
-        >
-          <span aria-hidden="true">&lt;</span>
-        </button>
-
-        <button
-          id="about-next-btn"
-          type="button"
-          class="about-arrow about-arrow-next"
-          aria-label="Next About slide"
-        >
-          <span aria-hidden="true">&gt;</span>
-        </button>
-
         <div id="about-slider-viewport" class="about-slider-viewport" tabindex="0" aria-roledescription="carousel" aria-label="About Me and My Favorite Person slides">
           <div id="about-slider-track" class="about-slider-track">
             <!-- Slide 1: About Me -->
             <div class="about-slide about-slide-me" role="group" aria-roledescription="slide" aria-label="Slide 1 of 2: About Me">
               <div class="about-grid">
-                <div class="about-text reveal-slide-left">
+                <div class="about-head-group reveal-slide-left">
                   <span class="section-eyebrow">01 · About</span>
                   <h2 id="about-heading" class="section-title">About Me</h2>
                   <p id="about-subtitle" class="section-subtitle"></p>
-                  <div id="about-paragraphs" class="about-paragraphs"></div>
-                  <div id="about-fun-facts" class="fun-facts-grid"></div>
                 </div>
 
                 <div class="about-visual reveal-slide-right">
                   <div id="about-image-slot" class="about-frame"></div>
+                </div>
+
+                <div class="about-body-group reveal-slide-left">
+                  <div id="about-paragraphs" class="about-paragraphs"></div>
+                  <div id="about-fun-facts" class="fun-facts-grid"></div>
                 </div>
               </div>
             </div>
@@ -640,25 +625,48 @@
             <!-- Slide 2: My Favorite Person -->
             <div id="about-slide-favorite" class="about-slide about-slide-favorite" role="group" aria-roledescription="slide" aria-label="Slide 2 of 2: My Favorite Person" aria-hidden="true">
               <div class="about-grid">
-                <div class="about-text">
+                <div class="about-head-group">
                   <span class="section-eyebrow">01.5 · My Favorite Person</span>
                   <h2 id="fav-heading" class="section-title">My Favorite Person</h2>
                   <p id="fav-subtitle" class="section-subtitle"></p>
-                  <div id="fav-paragraphs" class="about-paragraphs"></div>
-                  <div id="fav-info-cards" class="fun-facts-grid"></div>
                 </div>
 
                 <div class="about-visual">
                   <div id="fav-image-slot" class="about-frame"></div>
+                </div>
+
+                <div class="about-body-group">
+                  <div id="fav-paragraphs" class="about-paragraphs"></div>
+                  <div id="fav-info-cards" class="fun-facts-grid"></div>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div id="about-dots" class="about-dots" role="tablist" aria-label="About section slides">
-          <button type="button" class="about-dot active" data-about-slide="0" role="tab" aria-selected="true" aria-label="Slide 1: About Me"></button>
-          <button type="button" class="about-dot" data-about-slide="1" role="tab" aria-selected="false" aria-label="Slide 2: My Favorite Person"></button>
+        <div id="about-controls" class="about-controls">
+          <button
+            id="about-prev-btn"
+            type="button"
+            class="about-arrow about-arrow-prev"
+            aria-label="Previous About slide"
+          >
+            <span aria-hidden="true">&lt;</span>
+          </button>
+
+          <div id="about-dots" class="about-dots" role="tablist" aria-label="About section slides">
+            <button type="button" class="about-dot active" data-about-slide="0" role="tab" aria-selected="true" aria-label="Slide 1: About Me"></button>
+            <button type="button" class="about-dot" data-about-slide="1" role="tab" aria-selected="false" aria-label="Slide 2: My Favorite Person"></button>
+          </div>
+
+          <button
+            id="about-next-btn"
+            type="button"
+            class="about-arrow about-arrow-next"
+            aria-label="Next About slide"
+          >
+            <span aria-hidden="true">&gt;</span>
+          </button>
         </div>
       </div>
     </section>
