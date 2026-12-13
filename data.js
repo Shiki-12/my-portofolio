@@ -55,7 +55,7 @@ window.PORTFOLIO_DATA = {
       ready: true
     },
     about: {
-      src: 'assets/img/about.webp',
+      src: 'assets/img/about.jpg',
       alt: 'Hatsune Miku illustration for About section',
       ready: true
     },
@@ -118,7 +118,7 @@ window.PORTFOLIO_DATA = {
       {
         title: 'About Portrait',
         artist: 'Curated Collection',
-        src: 'assets/img/about.webp'
+        src: 'assets/img/about.jpg'
       },
       {
         title: 'Contact Illustration',
@@ -170,7 +170,7 @@ window.PORTFOLIO_DATA = {
 
   about: {
     heading: 'About Me',
-    subtitle: 'Getting to know the developer behind the teal UI',
+    subtitle: 'Getting to know the developer behind the code.',
     paragraphs: [
       'Hi! I am Fatar Gaza, currently a student in XII SIJA 2 focusing on Frontend Development and DevOps fundamentals.',
       'I enjoy crafting expressive, anime-inspired interfaces paired with reliable Linux, Docker, and web infrastructure.'

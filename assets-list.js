@@ -38,7 +38,7 @@
       'assets/img/background.webp',
       'assets/img/miku_banner.webp',
       'assets/img/icon-on-student.webp',
-      'assets/img/about.webp',
+      'assets/img/about.jpg',
       'assets/img/contact.webp',
       'assets/img/miku_card2.webp',
       'assets/img/miku_card_tinted.webp',
