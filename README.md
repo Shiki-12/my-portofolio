@@ -18,7 +18,7 @@ A single-page Hatsune Miku–themed developer portfolio built with vanilla **HTM
 - **About & Track-Style Skills Bento**
   - Bento grid organized like Vocaloid music tracks (`TRACK 01` DevOps, `TRACK 02` Frontend, `TRACK 03` Backend, `TRACK 04` Other) with local SVG tech icons, hover equalizers, and a continuous tech-logo marquee.
 - **Live GitHub Projects Showcase (`@Shiki-12`)**
-  - Fetches non-fork public repositories from the GitHub REST API, pins featured repos (`madura_mart`, `portofolio-website`, `Neko-Image`, `Persona3-portofolio`), caches responses in `localStorage` for 1 hour, and falls back seamlessly to a local snapshot in `data.js` when offline or rate-limited.
+  - Fetches non-fork public repositories from the GitHub REST API, pins featured repos `portofolio-website`, `Neko-Image`, `Persona3-portofolio`), caches responses in `localStorage` for 1 hour, and falls back seamlessly to a local snapshot in `data.js` when offline or rate-limited.
   - Album-cover cards with spinning CD hover effect, plus search, language filter, sort (`Updated` / `Stars`), and paginated *Load more*.
 - **Scroll-Drawn Journey Timeline & Contact**
   - Vertical timeline filling dynamically as you scroll, covering Fatar Gaza's education through `XII SIJA 2 — Frontend & DevOps` at SMKN 1 Cibinong.

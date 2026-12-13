@@ -10,6 +10,7 @@ window.PORTFOLIO_DATA = {
     tagline: 'The supremacy of 2D characters and clean code.',
     status: 'Student, XII SIJA 2',
     email: 'fatargaza21@gmail.com',
+    cvUrl: '', // Fill with path to CV PDF (e.g. 'assets/docs/CV-Fatar-Gaza.pdf') once uploaded
     githubUsername: 'Shiki-12',
     githubUrl: 'https://github.com/Shiki-12',
     websites: [
@@ -55,8 +56,8 @@ window.PORTFOLIO_DATA = {
       ready: true
     },
     about: {
-      src: 'assets/img/about.jpg',
-      alt: 'Hatsune Miku illustration for About section',
+      src: 'assets/img/about-photo.webp',
+      alt: 'Fatar Gaza portrait for About section',
       ready: true
     },
     peekLeft: {
@@ -117,8 +118,7 @@ window.PORTFOLIO_DATA = {
       },
       {
         title: 'About Portrait',
-        artist: 'Curated Collection',
-        src: 'assets/img/about.jpg'
+        src: 'assets/img/about-photo.webp'
       },
       {
         title: 'Contact Illustration',
@@ -145,8 +145,8 @@ window.PORTFOLIO_DATA = {
     {
       badge: 'Featured Project',
       title: 'Featured Works',
-      role: 'madura_mart · portofolio-website · Neko-Image',
-      desc: 'Explore curated web interfaces, storefront experiments, and creative anime-styled builds.',
+      role: 'my-portofolio · e-learning.jc · gameku-21',
+      desc: 'Explore curated web interfaces, e-learning apps, games, and creative anime-styled builds.',
       ctaLabel: 'Browse Projects',
       ctaTarget: '#projects'
     },
@@ -161,9 +161,9 @@ window.PORTFOLIO_DATA = {
   ],
 
   quickSearches: [
-    { label: 'madura_mart', query: 'madura_mart', bg: '#9cdbe0', darkText: true },
-    { label: 'portofolio-website', query: 'portofolio-website', bg: '#5ec1c5', darkText: true },
-    { label: 'Neko-Image', query: 'Neko-Image', bg: '#3d728a', darkText: false },
+    { label: 'my-portofolio', query: 'my-portofolio', bg: '#9cdbe0', darkText: true },
+    { label: 'e-learning.jc', query: 'e-learning.jc', bg: '#5ec1c5', darkText: true },
+    { label: 'gameku-21', query: 'gameku-21', bg: '#3d728a', darkText: false },
     { label: 'Persona3-portofolio', query: 'Persona3-portofolio', bg: '#454e61', darkText: false },
     { label: 'TypeScript', query: 'TypeScript', bg: '#ffffff', darkText: true, border: true }
   ],
@@ -246,42 +246,41 @@ window.PORTFOLIO_DATA = {
   ribbonText: '初音ミク ♪ FATAR GAZA ♪',
 
   featuredRepoNames: [
-    'madura_mart',
-    'portofolio-website',
+    'my-portofolio',
+    'e-learning.jc',
+    'gameku-21',
+    'Persona3-portofolio',
     'Neko-Image',
-    'Persona3-portofolio'
+    'Project-Hotaru'
   ],
 
   fallbackProjects: [
-    { name: 'madura_mart', description: 'Project Laravel Madura Mart', language: 'Blade', stargazers_count: 2, updated_at: '2026-05-25T10:01:37Z', html_url: 'https://github.com/Shiki-12/madura_mart', fork: false },
-    { name: 'portofolio-website', description: 'This is my portofolio website!, whats my skill, what can i do, whats my project and the other things!', language: 'TypeScript', stargazers_count: 1, updated_at: '2026-10-03T04:58:05Z', html_url: 'https://github.com/Shiki-12/portofolio-website', fork: false },
-    { name: 'Neko-Image', description: 'Cat-girls anime image display Website', language: 'TypeScript', stargazers_count: 1, updated_at: '2026-03-04T01:36:59Z', html_url: 'https://github.com/Shiki-12/Neko-Image', fork: false },
-    { name: 'Persona3-portofolio', description: 'persona3 portofolio for me hehe', language: 'JavaScript', stargazers_count: 1, updated_at: '2026-04-20T10:02:20Z', html_url: 'https://github.com/Shiki-12/Persona3-portofolio', fork: false },
+    { name: 'my-portofolio', description: 'portofolio with hatsune miku ui', language: 'JavaScript', stargazers_count: 1, updated_at: '2026-12-13T11:38:08Z', html_url: 'https://github.com/Shiki-12/my-portofolio', homepage: 'https://my-portofolio-gamma-nine.vercel.app', fork: false },
+    { name: 'e-learning.jc', description: '', language: 'TypeScript', stargazers_count: 3, updated_at: '2026-11-14T12:55:20Z', html_url: 'https://github.com/japanese-club25/e-learning.jc', homepage: 'https://e-learning-jc.vercel.app', fork: false },
+    { name: 'gameku-21', description: 'project game', language: 'JavaScript', stargazers_count: 0, updated_at: '2026-05-17T02:08:34Z', html_url: 'https://github.com/Shiki-12/gameku-21', homepage: 'https://gameku-21.vercel.app', fork: false },
+    { name: 'Persona3-portofolio', description: 'persona3 portofolio for me hehe', language: 'JavaScript', stargazers_count: 1, updated_at: '2026-04-20T10:02:20Z', html_url: 'https://github.com/Shiki-12/Persona3-portofolio', homepage: 'https://persona3-portofolio.vercel.app', fork: false },
+    { name: 'Neko-Image', description: 'Cat-girls anime image display Website', language: 'TypeScript', stargazers_count: 1, updated_at: '2026-03-04T01:36:59Z', html_url: 'https://github.com/Shiki-12/Neko-Image', homepage: 'https://neko-image.vercel.app', fork: false },
+    { name: 'Project-Hotaru', description: 'PROJECT PHP', language: 'CSS', stargazers_count: 1, updated_at: '2026-02-01T13:43:01Z', html_url: 'https://github.com/Shiki-12/Project-Hotaru', homepage: 'https://drive.google.com/drive/folders/1BzwXGF3sNsFRvOaJbXR4eSg2Odsu0dyG?usp=sharing', fork: false },
     { name: 'sijapanese', description: 'fork https://github.com/quixioteilings/Platform-Pembelajaran-Bahasa-Jepang-Berbasis-Aplikasi-Web', language: 'JavaScript', stargazers_count: 0, updated_at: '2026-11-30T04:22:15Z', html_url: 'https://github.com/Shiki-12/sijapanese', fork: false },
     { name: 'hungry-dungeon', description: 'game project', language: 'GDScript', stargazers_count: 0, updated_at: '2026-11-29T12:45:37Z', html_url: 'https://github.com/Shiki-12/hungry-dungeon', fork: false },
     { name: 'exercise_dart', description: 'dart test', language: 'Dart', stargazers_count: 0, updated_at: '2026-11-18T08:45:53Z', html_url: 'https://github.com/Shiki-12/exercise_dart', fork: false },
     { name: 'md-things', description: 'semua file md yang mau dibaca gua taruh sini.', language: 'Python', stargazers_count: 0, updated_at: '2026-11-12T15:57:47Z', html_url: 'https://github.com/Shiki-12/md-things', fork: false },
-    { name: 'edit', description: 'video editing with remotion & node js.', language: null, stargazers_count: 0, updated_at: '2026-11-10T09:03:11Z', html_url: 'https://github.com/Shiki-12/edit', fork: false },
     { name: 'jibun-bot', description: 'telegram-bot project - male', language: 'JavaScript', stargazers_count: 0, updated_at: '2026-11-05T17:01:25Z', html_url: 'https://github.com/Shiki-12/jibun-bot', fork: false },
     { name: 'jishin-bot', description: 'telegram-bot project', language: 'JavaScript', stargazers_count: 0, updated_at: '2026-11-05T14:48:00Z', html_url: 'https://github.com/Shiki-12/jishin-bot', fork: false },
+    { name: 'portofolio-website', description: 'This is my portofolio website!, whats my skill, what can i do, whats my project and the other things!', language: 'TypeScript', stargazers_count: 1, updated_at: '2026-10-03T04:58:05Z', html_url: 'https://github.com/Shiki-12/portofolio-website', fork: false },
     { name: 'Shiki-12', description: 'Self Introduction.', language: null, stargazers_count: 2, updated_at: '2026-09-22T05:12:21Z', html_url: 'https://github.com/Shiki-12/Shiki-12', fork: false },
     { name: 'terraform-mc', description: 'mc', language: 'HCL', stargazers_count: 0, updated_at: '2026-09-06T05:02:36Z', html_url: 'https://github.com/Shiki-12/terraform-mc', fork: false },
-    { name: 'coraltrade', description: '2', language: 'TypeScript', stargazers_count: 0, updated_at: '2026-09-01T05:04:11Z', html_url: 'https://github.com/Shiki-12/coraltrade', fork: false },
     { name: 'carego-healtcare', description: 'carego healthcare track, solve the problem', language: 'Dart', stargazers_count: 0, updated_at: '2026-07-17T12:43:40Z', html_url: 'https://github.com/Shiki-12/carego-healtcare', fork: false },
     { name: 'nime-nime', description: 'Anime Watch very premium, i think', language: 'TypeScript', stargazers_count: 1, updated_at: '2026-07-06T17:04:35Z', html_url: 'https://github.com/Shiki-12/nime-nime', fork: false },
     { name: 'remmit2', description: 'expose', language: 'TypeScript', stargazers_count: 0, updated_at: '2026-07-03T15:48:28Z', html_url: 'https://github.com/Shiki-12/remmit2', fork: false },
     { name: 'parkir', description: 'website markir', language: 'CSS', stargazers_count: 0, updated_at: '2026-06-14T03:38:53Z', html_url: 'https://github.com/Shiki-12/parkir', fork: false },
+    { name: 'madura_mart', description: 'Project Laravel Madura Mart', language: 'Blade', stargazers_count: 2, updated_at: '2026-05-25T10:01:37Z', html_url: 'https://github.com/Shiki-12/madura_mart', fork: false },
     { name: 'web-kun', description: 'deploy', language: 'CSS', stargazers_count: 0, updated_at: '2026-04-24T07:22:17Z', html_url: 'https://github.com/Shiki-12/web-kun', fork: false },
     { name: 'lks-frontend-web', description: 'for frontend', language: 'TypeScript', stargazers_count: 0, updated_at: '2026-04-18T14:26:56Z', html_url: 'https://github.com/Shiki-12/lks-frontend-web', fork: false },
-    { name: 'lks-backend-api', description: 'backend', language: null, stargazers_count: 0, updated_at: '2026-04-07T09:16:09Z', html_url: 'https://github.com/Shiki-12/lks-backend-api', fork: false },
-    { name: 'OSINT-Subdomain-Enumeration', description: 'find subdomain easily', language: 'Python', stargazers_count: 0, updated_at: '2026-03-21T18:49:21Z', html_url: 'https://github.com/Shiki-12/OSINT-Subdomain-Enumeration', fork: false },
     { name: 'cli-romaji-to-kana-converter', description: 'change the romaji to kana, but not translate.', language: 'Python', stargazers_count: 0, updated_at: '2026-03-21T18:43:28Z', html_url: 'https://github.com/Shiki-12/cli-romaji-to-kana-converter', fork: false },
-    { name: 'Smart-Bulk-File-Renamer', description: 'change name with more efficient', language: 'Python', stargazers_count: 0, updated_at: '2026-03-21T18:33:50Z', html_url: 'https://github.com/Shiki-12/Smart-Bulk-File-Renamer', fork: false },
     { name: 'Port-Scanner', description: '', language: 'Python', stargazers_count: 0, updated_at: '2026-03-21T17:27:28Z', html_url: 'https://github.com/Shiki-12/Port-Scanner', fork: false },
-    { name: 'FLAC-Audio-Bitrate-Checker', description: 'flac audio bitrate checker, for check bitrate ofcourse', language: 'Python', stargazers_count: 0, updated_at: '2026-03-21T17:08:55Z', html_url: 'https://github.com/Shiki-12/FLAC-Audio-Bitrate-Checker', fork: false },
     { name: 'mikrotik-auto-backup', description: 'mikrotik auto backup using python', language: 'Python', stargazers_count: 0, updated_at: '2026-03-21T17:02:07Z', html_url: 'https://github.com/Shiki-12/mikrotik-auto-backup', fork: false },
     { name: 'gshiki-main', description: 'gshiki-main website', language: 'TypeScript', stargazers_count: 0, updated_at: '2026-03-17T17:45:33Z', html_url: 'https://github.com/Shiki-12/gshiki-main', fork: false },
-    { name: 'Project-Hotaru', description: 'PROJECT PHP', language: 'CSS', stargazers_count: 1, updated_at: '2026-02-01T13:43:01Z', html_url: 'https://github.com/Shiki-12/Project-Hotaru', fork: false },
     { name: 'library', description: 'Project Website PHP library logic.', language: 'CSS', stargazers_count: 1, updated_at: '2026-01-28T17:41:29Z', html_url: 'https://github.com/Shiki-12/library', fork: false },
     { name: 'flipthecoint', description: 'manual flip the coint', language: 'HTML', stargazers_count: 0, updated_at: '2026-01-28T15:51:11Z', html_url: 'https://github.com/Shiki-12/flipthecoint', fork: false },
     { name: 'Order-Akun-TeleBot', description: 'ORDER AKUN TELEGRAM BOT', language: 'Python', stargazers_count: 2, updated_at: '2026-01-27T13:12:04Z', html_url: 'https://github.com/Shiki-12/Order-Akun-TeleBot', fork: false }

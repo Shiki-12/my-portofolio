@@ -4,7 +4,7 @@
  */
 (function (root) {
   root.PORTFOLIO_ASSETS = {
-    cacheVersion: 'v1',
+    cacheVersion: 'v2',
     loadingMessages: [
       'Tuning voice...',
       'Preparing stage...',
@@ -21,7 +21,8 @@
       'assets-list.js',
       'data.js',
       'script.js',
-      'assets/img/icons/favicon.svg'
+      'assets/img/icons/favicon.svg',
+      'assets/img/icons/apple-touch-icon.png'
     ],
     stylesheets: [
       'style.css',
@@ -38,7 +39,7 @@
       'assets/img/background.webp',
       'assets/img/miku_banner.webp',
       'assets/img/icon-on-student.webp',
-      'assets/img/about.jpg',
+      'assets/img/about-photo.webp',
       'assets/img/contact.webp',
       'assets/img/miku_card2.webp',
       'assets/img/miku_card_tinted.webp',
@@ -52,6 +53,7 @@
       'assets/img/section/journey.png',
       'assets/img/section/say-hello.png',
       'assets/img/icons/favicon.svg',
+      'assets/img/icons/apple-touch-icon.png',
       'assets/img/icons/miku-logo-jp.png',
       'assets/img/icons/feature-01.png',
       'assets/img/icons/feature-song.png',

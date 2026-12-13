@@ -4,7 +4,7 @@
   const DATA = window.PORTFOLIO_DATA;
   if (!DATA) return;
 
-  const CACHE_KEY = 'miku_porto_gh_repos_v2';
+  const CACHE_KEY = 'miku_porto_gh_repos_v3';
   const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
   const PAGE_SIZE = 6;
 
@@ -158,9 +158,32 @@
   window.addEventListener('scroll', updateScrollEffects, { passive: true });
   window.addEventListener('resize', updateScrollEffects, { passive: true });
 
+  // Conditional Download CV buttons (only shown when a real CV file exists)
+  async function setupCvButtons() {
+    const cvBtns = [
+      document.getElementById('header-cv-btn'),
+      document.getElementById('mobile-cv-btn')
+    ].filter(Boolean);
+    const cvUrl = (DATA.profile.cvUrl || '').trim();
+    if (!cvBtns.length || !cvUrl) return;
+    try {
+      const check = await fetch(cvUrl, { method: 'HEAD' });
+      if (!check.ok) return;
+      cvBtns.forEach((btn) => {
+        btn.href = cvUrl;
+        btn.target = '_blank';
+        btn.rel = 'noopener noreferrer';
+        btn.hidden = false;
+      });
+    } catch (_) {
+      // Keep CV button hidden when file is absent
+    }
+  }
+  setupCvButtons();
+
   // Active nav link following current section
   const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
-  const observedSections = document.querySelectorAll('#home, #about, #skills, #projects, #contact');
+  const observedSections = document.querySelectorAll('#home, #about, #skills, #projects, #journey, #contact');
 
   if ('IntersectionObserver' in window) {
     const navObserver = new IntersectionObserver(
@@ -230,7 +253,9 @@
     }, 150);
 
     slideDots.forEach((dot, idx) => {
-      dot.classList.toggle('active', idx === index);
+      const active = idx === index;
+      dot.classList.toggle('active', active);
+      dot.setAttribute('aria-selected', String(active));
     });
   }
 
@@ -678,16 +703,23 @@
                 </span>
                 <span>${escapeHtml(formatUpdatedDate(repo.updated_at))}</span>
               </div>
-              <a
-                href="${escapeHtml(repo.html_url)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="album-link"
-                aria-label="Open ${escapeHtml(repo.name)} on GitHub"
-              >
-                <span>Repo</span>
-                <img src="assets/img/icons/icon-external.png" alt="" aria-hidden="true" loading="lazy" />
-              </a>
+              <div class="album-actions">
+                ${
+                  repo.homepage && /^https?:\/\//i.test(repo.homepage)
+                    ? `<a href="${escapeHtml(repo.homepage)}" target="_blank" rel="noopener noreferrer" class="album-link album-demo-link" aria-label="Demo: Open live preview for ${escapeHtml(repo.name)}"><span>Demo</span><img src="assets/img/icons/icon-external.png" alt="" aria-hidden="true" loading="lazy" /></a>`
+                    : ''
+                }
+                <a
+                  href="${escapeHtml(repo.html_url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="album-link"
+                  aria-label="Repo: Open ${escapeHtml(repo.name)} on GitHub"
+                >
+                  <span>Repo</span>
+                  <img src="assets/img/icons/icon-external.png" alt="" aria-hidden="true" loading="lazy" />
+                </a>
+              </div>
             </div>
           </article>
         `;
@@ -718,6 +750,21 @@
     applyProjectFilters();
   });
 
+  function mergeWithPinnedRepos(rawRepos) {
+    const clean = rawRepos.filter((r) => !r.fork);
+    const byName = new Map(clean.map((r) => [r.name, r]));
+    DATA.fallbackProjects.forEach((fb) => {
+      if (!DATA.featuredRepoNames.includes(fb.name)) return;
+      const existing = byName.get(fb.name);
+      if (!existing) {
+        clean.push(fb);
+      } else if (!existing.homepage && fb.homepage) {
+        existing.homepage = fb.homepage;
+      }
+    });
+    return clean;
+  }
+
   async function loadGitHubProjects() {
     const username = DATA.profile.githubUsername;
     const apiUrl = `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated`;
@@ -728,7 +775,7 @@
       if (rawCache) {
         const parsed = JSON.parse(rawCache);
         if (parsed && Array.isArray(parsed.repos) && Date.now() - parsed.timestamp < CACHE_TTL_MS) {
-          allRepos = parsed.repos.filter((r) => !r.fork);
+          allRepos = mergeWithPinnedRepos(parsed.repos);
           repoCountBadge.textContent = String(allRepos.length);
           projectsStatusPill.textContent = `${allRepos.length} repositories`;
           populateLanguageFilter(allRepos);
@@ -751,7 +798,7 @@
       const json = await response.json();
       if (!Array.isArray(json)) throw new Error('Unexpected response');
 
-      allRepos = json.filter((r) => !r.fork);
+      allRepos = mergeWithPinnedRepos(json);
       try {
         localStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), repos: allRepos }));
       } catch (_) {
@@ -763,7 +810,7 @@
       renderProjects();
     } catch (_) {
       // Fallback to synced non-fork Shiki-12 repository snapshot from data.js
-      allRepos = DATA.fallbackProjects.filter((r) => !r.fork);
+      allRepos = mergeWithPinnedRepos(DATA.fallbackProjects);
       repoCountBadge.textContent = String(allRepos.length);
       projectsStatusPill.textContent = `${allRepos.length} repositories`;
       populateLanguageFilter(allRepos);
@@ -835,6 +882,26 @@
       }
     }
 
+    async function checkWarmCache(imageList) {
+      if (!shouldUseSW || !('caches' in window) || !navigator.serviceWorker || !navigator.serviceWorker.controller) {
+        return false;
+      }
+      try {
+        const cache = await caches.open(cacheName);
+        const keys = await cache.keys();
+        if (!keys || keys.length === 0) return false;
+        const pathSet = new Set(keys.map((req) => new URL(req.url).pathname.replace(/^\/+/, '')));
+        let cachedCount = 0;
+        for (const imgUrl of imageList) {
+          const clean = String(imgUrl).replace(/^\.?\//, '');
+          if (pathSet.has(clean)) cachedCount += 1;
+        }
+        return cachedCount >= Math.max(1, Math.floor(imageList.length * 0.9));
+      } catch (_) {
+        return false;
+      }
+    }
+
     async function syncMissingCacheEntries(urls) {
       if (!shouldUseSW || !('caches' in window)) return;
       try {
@@ -859,8 +926,8 @@
       }
     }
 
-    const MIN_DURATION_MS = 3100; // ~3-4s total with slide transition
-    const HARD_CAP_MS = 9800;
+    const MIN_DURATION_MS = 320; // Fast real-asset loading (no artificial 3-4s wait)
+    const HARD_CAP_MS = 9000;
     const bootTs = window.__MIKU_BOOT_TS || Date.now();
 
     const images = Array.from(new Set(Array.isArray(ASSETS.images) ? ASSETS.images : []));
@@ -892,7 +959,7 @@
       }
     }
 
-    function finishLoading() {
+    function finishLoading(isQuickWarm) {
       if (dismissed) return;
       dismissed = true;
       cancelAnimationFrame(rafId);
@@ -916,15 +983,22 @@
         return;
       }
 
+      if (isQuickWarm) {
+        loadingScreen.classList.add('is-quick-leave');
+        document.body.classList.remove('is-loading');
+        loadingScreen.hidden = true;
+        return;
+      }
+
       setTimeout(() => {
         loadingScreen.classList.add('is-leaving');
         setTimeout(() => {
           document.body.classList.remove('is-loading');
-        }, 100);
+        }, 80);
         setTimeout(() => {
           loadingScreen.hidden = true;
-        }, 700);
-      }, 180);
+        }, 520);
+      }, 90);
     }
 
     window.__MIKU_FINISH_LOADING = finishLoading;
@@ -933,12 +1007,7 @@
       return new Promise((resolve) => {
         const links = Array.from(document.querySelectorAll('link[rel="stylesheet"]'));
         const match = links.find((l) => (l.getAttribute('href') || '') === href);
-        if (!match) {
-          resolve();
-          return;
-        }
-        const isReady = () => (match.media === 'all' || !match.media || match.dataset.loaded === '1') && Boolean(match.sheet);
-        if (isReady()) {
+        if (!match || match.sheet) {
           resolve();
           return;
         }
@@ -948,10 +1017,7 @@
           done = true;
           resolve();
         };
-        match.addEventListener('load', () => {
-          if (match.media === 'print') match.media = 'all';
-          finish();
-        }, { once: true });
+        match.addEventListener('load', finish, { once: true });
         match.addEventListener('error', finish, { once: true });
         setTimeout(finish, 3000);
       });
@@ -982,39 +1048,50 @@
         if (dismissed) return;
         msgIdx = (msgIdx + 1) % messages.length;
         setStatusMessage(messages[msgIdx]);
-      }, 850);
+      }, 650);
     }
 
-    // Hard 10s safety cap anchored to initial page boot so Slow 3G never stalls
+    // Hard safety cap anchored to initial page boot so Slow 3G never stalls
     const elapsedAtStart = Date.now() - bootTs;
-    hardTimeout = setTimeout(finishLoading, Math.max(100, HARD_CAP_MS - elapsedAtStart));
+    hardTimeout = setTimeout(() => finishLoading(false), Math.max(100, HARD_CAP_MS - elapsedAtStart));
 
-    // Smooth visual pacing blended with real asset progress over MIN_DURATION_MS
+    // Smooth visual pacing matched to real asset load speed
     const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const targetDuration = prefersReduced ? 400 : MIN_DURATION_MS;
+    const targetDuration = prefersReduced ? 120 : MIN_DURATION_MS;
 
     function tickProgress() {
       if (dismissed) return;
       const elapsed = Date.now() - bootTs;
-      const rawTimeRatio = Math.min(1, elapsed / targetDuration);
-      const easedTimeRatio = 1 - Math.pow(1 - rawTimeRatio, 1.35);
-      const timePct = easedTimeRatio * 100;
+      const timePct = Math.min(100, (elapsed / targetDuration) * 100);
       const visualPct = assetsComplete ? timePct : Math.min(realPct, timePct);
       updateProgressUI(visualPct);
 
       if (assetsComplete && elapsed >= targetDuration) {
-        finishLoading();
+        finishLoading(false);
         return;
       }
       rafId = requestAnimationFrame(tickProgress);
     }
-    rafId = requestAnimationFrame(tickProgress);
 
     (async () => {
+      if (window.__MIKU_WARM_SKIPPED) {
+        setupServiceWorker();
+        finishLoading(true);
+        return;
+      }
+
+      const earlyWarm = await Promise.race([checkWarmCache(images), delay(140).then(() => false)]);
+      if (earlyWarm) {
+        setupServiceWorker();
+        finishLoading(true);
+        return;
+      }
+
+      rafId = requestAnimationFrame(tickProgress);
       await setupServiceWorker();
 
       const fontTask = document.fonts && document.fonts.ready
-        ? Promise.race([document.fonts.ready, delay(3000)])
+        ? Promise.race([document.fonts.ready, delay(2500)])
         : Promise.resolve();
 
       const totalCount = Math.max(1, images.length + stylesheets.length + scripts.length + 1);
@@ -1029,7 +1106,7 @@
         fontTask.then(stepDone),
         ...stylesheets.map((href) => waitForStylesheet(href).then(stepDone)),
         ...scripts.map(() => Promise.resolve().then(stepDone)),
-        ...images.map((url) => preloadSingleImage(url, 4200).then(stepDone))
+        ...images.map((url) => preloadSingleImage(url, 3800).then(stepDone))
       ];
 
       await Promise.all(tasks);

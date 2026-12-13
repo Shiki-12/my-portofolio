@@ -4,8 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fatar Gaza — Frontend Developer &amp; DevOps</title>
-  <meta name="description" content="Fatar Gaza — Frontend Developer & DevOps portfolio themed around Hatsune Miku." />
+  <meta name="description" content="Fatar Gaza (Shiki-12) — Frontend Developer &amp; DevOps student portfolio themed around Hatsune Miku." />
+  <meta name="theme-color" content="#65c9c7" />
+  <link rel="canonical" href="https://my-portofolio-gamma-nine.vercel.app/" />
   <link rel="icon" type="image/svg+xml" href="assets/img/icons/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/icons/apple-touch-icon.png" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://my-portofolio-gamma-nine.vercel.app/" />
+  <meta property="og:site_name" content="Fatar Gaza Portfolio" />
+  <meta property="og:title" content="Fatar Gaza — Frontend Developer &amp; DevOps" />
+  <meta property="og:description" content="Hatsune Miku themed developer portfolio by Fatar Gaza (Shiki-12) featuring projects, skills, and interactive UI." />
+  <meta property="og:image" content="https://my-portofolio-gamma-nine.vercel.app/assets/img/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Fatar Gaza — Frontend Developer &amp; DevOps Hatsune Miku Portfolio Cover" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://my-portofolio-gamma-nine.vercel.app/" />
+  <meta name="twitter:title" content="Fatar Gaza — Frontend Developer &amp; DevOps" />
+  <meta name="twitter:description" content="Hatsune Miku themed developer portfolio by Fatar Gaza (Shiki-12)." />
+  <meta name="twitter:image" content="https://my-portofolio-gamma-nine.vercel.app/assets/img/og-cover.jpg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
@@ -21,10 +43,24 @@
     body.is-loading .site-footer {
       opacity: 0;
     }
+    .bg-watermark {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .bg-watermark-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.11;
+    }
     .loading-screen {
       position: fixed;
       inset: 0;
       z-index: 9999;
+      contain: layout style;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -35,11 +71,17 @@
         radial-gradient(circle at 80% 78%, rgba(255, 118, 168, 0.2) 0%, transparent 45%),
         radial-gradient(ellipse at 50% 45%, #f0fdfd 0%, #c1f0f2 52%, #72d2d5 100%);
       font-family: 'Poppins', 'Inter', system-ui, sans-serif;
-      transition: transform 0.68s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.56s ease 0.1s;
+      transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.4s ease 0.06s;
     }
     .loading-screen.is-leaving {
       transform: translateX(-100%);
       opacity: 0;
+      pointer-events: none;
+    }
+    .loading-screen.is-quick-leave {
+      transform: none;
+      opacity: 0;
+      transition: opacity 0.1s ease;
       pointer-events: none;
     }
     .loading-screen[hidden] {
@@ -192,13 +234,13 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="style.css" media="print" onload="this.media='all';this.dataset.loaded='1'" />
-  <noscript><link rel="stylesheet" href="style.css" /></noscript>
+  <link rel="stylesheet" href="style.css" />
   <script defer src="assets-list.js"></script>
   <script defer src="data.js"></script>
   <script defer src="script.js"></script>
 </head>
 <body class="is-loading">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <!-- Full-Screen Teal Loading Screen -->
   <div id="loading-screen" class="loading-screen" role="status" aria-live="polite" aria-label="Loading portfolio">
     <div class="loading-ambient-orb loading-orb-teal" aria-hidden="true"></div>
@@ -222,6 +264,34 @@
       window.__MIKU_BOOT_TS = Date.now();
       var el = document.getElementById('loading-screen');
       var statusEl = document.getElementById('loading-status-text');
+      var fillEl = document.getElementById('loading-bar-fill');
+      var chibiEl = document.getElementById('loading-chibi');
+      var pctEl = document.getElementById('loading-percent');
+
+      var h = window.location.hostname;
+      var isLocal = h === 'localhost' || h === '127.0.0.1' || h === '[::1]';
+      var swAllowed = !isLocal || new URLSearchParams(window.location.search).get('sw') === '1';
+
+      if (swAllowed && 'serviceWorker' in navigator && navigator.serviceWorker.controller && 'caches' in window) {
+        caches.open('miku-porto-v2').then(function (cache) {
+          return cache.keys();
+        }).then(function (keys) {
+          if (keys && keys.length >= 50 && !window.__MIKU_FINISHED_EARLY) {
+            window.__MIKU_WARM_SKIPPED = true;
+            if (fillEl) fillEl.style.width = '100%';
+            if (chibiEl) chibiEl.style.left = 'calc(100% - 34px)';
+            if (pctEl) pctEl.textContent = '100%';
+            if (statusEl) statusEl.textContent = 'Stage ready!';
+            clearInterval(window.__MIKU_MSG_TIMER);
+            clearTimeout(window.__MIKU_HARD_CAP);
+            document.body.classList.remove('is-loading');
+            if (el) {
+              el.classList.add('is-quick-leave');
+              el.hidden = true;
+            }
+          }
+        }).catch(function () {});
+      }
 
       window.__MIKU_SET_STATUS = function (text) {
         if (!statusEl || statusEl.textContent === text) return;
@@ -232,28 +302,29 @@
           statusEl.classList.remove('is-msg-out');
           void statusEl.offsetWidth;
           statusEl.classList.add('is-msg-in');
-        }, 230);
+        }, 180);
       };
 
       var msgs = ['Tuning voice...', 'Preparing stage...', 'Arranging 2D assets...', 'Syncing clean code...', 'Warming up Negi...'];
       var idx = 0;
       window.__MIKU_MSG_TIMER = setInterval(function () {
+        if (window.__MIKU_WARM_SKIPPED) return;
         idx = (idx + 1) % msgs.length;
         window.__MIKU_SET_STATUS(msgs[idx]);
-      }, 850);
+      }, 650);
 
       window.__MIKU_HARD_CAP = setTimeout(function () {
         if (typeof window.__MIKU_FINISH_LOADING === 'function') {
-          window.__MIKU_FINISH_LOADING();
+          window.__MIKU_FINISH_LOADING(false);
           return;
         }
         clearInterval(window.__MIKU_MSG_TIMER);
         if (el) {
           el.classList.add('is-leaving');
-          setTimeout(function () { el.hidden = true; }, 700);
+          setTimeout(function () { el.hidden = true; }, 520);
         }
         document.body.classList.remove('is-loading');
-      }, 9800);
+      }, 9000);
     })();
   </script>
   <!-- Scroll Progress Bar -->
@@ -263,9 +334,9 @@
 
   <!-- Full-Width Faded Ambient Background -->
   <div class="bg-watermark" aria-hidden="true">
-    <img id="bg-ambient-img" src="assets/img/background.webp" alt="" class="bg-watermark-img" />
-    <img src="assets/img/icons/heart-watermark.png" alt="" class="bg-heart bg-heart-1" />
-    <img src="assets/img/icons/heart-watermark.png" alt="" class="bg-heart bg-heart-2" />
+    <img id="bg-ambient-img" src="assets/img/background.webp" alt="" class="bg-watermark-img" width="1177" height="662" />
+    <img src="assets/img/icons/heart-watermark.png" alt="" class="bg-heart bg-heart-1" width="52" height="52" />
+    <img src="assets/img/icons/heart-watermark.png" alt="" class="bg-heart bg-heart-2" width="44" height="44" />
   </div>
 
   <!-- Sticky Full-Width Header -->
@@ -295,12 +366,13 @@
         <a href="#about" class="nav-link" data-section="about">About</a>
         <a href="#skills" class="nav-link" data-section="skills">Skills</a>
         <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#journey" class="nav-link" data-section="journey">Journey</a>
         <a href="#contact" class="nav-link" data-section="contact">Contact</a>
       </nav>
 
       <!-- Right: CTA Buttons & Mobile Hamburger -->
       <div class="header-right">
-        <a href="#projects" class="btn-outline-pill header-cta">Projects</a>
+        <a id="header-cv-btn" href="#" class="btn-outline-pill header-cta" download hidden>Download CV</a>
         <a href="#contact" class="btn-aqua-pill header-cta">Contact me</a>
         <button
           id="btn-hamburger"
@@ -322,15 +394,16 @@
       <a href="#about" class="mobile-nav-link" data-section="about">About</a>
       <a href="#skills" class="mobile-nav-link" data-section="skills">Skills</a>
       <a href="#projects" class="mobile-nav-link" data-section="projects">Projects</a>
+      <a href="#journey" class="mobile-nav-link" data-section="journey">Journey</a>
       <a href="#contact" class="mobile-nav-link" data-section="contact">Contact</a>
       <div class="mobile-drawer-actions">
-        <a href="#projects" class="btn-outline-pill">Projects</a>
+        <a id="mobile-cv-btn" href="#" class="btn-outline-pill" download hidden>Download CV</a>
         <a href="#contact" class="btn-aqua-pill">Contact me</a>
       </div>
     </nav>
   </header>
 
-  <main class="page-main">
+  <main id="main-content" class="page-main" tabindex="-1">
     <!-- ================================================================= -->
     <!-- SECTION 1: HOME (Dashboard First Screen)                          -->
     <!-- ================================================================= -->
@@ -382,9 +455,9 @@
             </div>
 
             <div class="hero-dots" role="tablist" aria-label="Hero Slides">
-              <button type="button" class="slide-dot active" data-slide="0" aria-label="Slide 1: Introduction"></button>
-              <button type="button" class="slide-dot" data-slide="1" aria-label="Slide 2: Featured Projects"></button>
-              <button type="button" class="slide-dot" data-slide="2" aria-label="Slide 3: Tagline"></button>
+              <button type="button" class="slide-dot active" data-slide="0" role="tab" aria-selected="true" aria-label="Slide 1: Introduction"></button>
+              <button type="button" class="slide-dot" data-slide="1" role="tab" aria-selected="false" aria-label="Slide 2: Featured Projects"></button>
+              <button type="button" class="slide-dot" data-slide="2" role="tab" aria-selected="false" aria-label="Slide 3: Tagline"></button>
             </div>
           </div>
 
@@ -398,6 +471,7 @@
                 src="assets/img/miku_banner.webp"
                 alt="Hatsune Miku holding a Pocky stick and making a heart with her hands"
                 class="hero-miku-img"
+                fetchpriority="high"
               />
             </button>
           </div>
@@ -414,6 +488,7 @@
               src="assets/img/miku_banner.webp"
               alt="Hatsune Miku holding a Pocky stick and making a heart with her hands"
               class="hero-miku-img"
+              fetchpriority="high"
             />
           </button>
         </div>
@@ -538,7 +613,7 @@
         <div class="section-header-center">
           <span class="section-eyebrow">02 · Stack &amp; Tools</span>
           <h2 class="section-title">Skills &amp; Technologies</h2>
-          <p class="section-subtitle">Track-themed bento board with local tech logos and interactive equalizers ♪</p>
+          <p class="section-subtitle">Technologies, frameworks, and DevOps tools I use to build fast, reliable software ♪</p>
         </div>
         <img
           id="sticker-skills"

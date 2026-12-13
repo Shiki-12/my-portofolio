@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Track Not Found · Fatar Gaza</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#65c9c7" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/icons/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+      color: #16222c;
+      background:
+        radial-gradient(circle at 20% 22%, rgba(255, 255, 255, 0.8) 0%, transparent 45%),
+        radial-gradient(circle at 82% 80%, rgba(255, 92, 147, 0.16) 0%, transparent 44%),
+        linear-gradient(135deg, #e9fbfb 0%, #c1f0f2 55%, #84dbde 100%);
+    }
+    .notfound-card {
+      width: 100%;
+      max-width: 520px;
+      padding: 40px 32px 34px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #d4eff1;
+      box-shadow: 0 22px 44px -14px rgba(23, 87, 91, 0.24);
+      text-align: center;
+    }
+    .notfound-chibi {
+      width: 128px;
+      height: 128px;
+      object-fit: contain;
+      margin: 0 auto 14px;
+      display: block;
+      animation: gentleFloat 3.4s ease-in-out infinite;
+    }
+    .notfound-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: #e1f7f7;
+      color: #17575b;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 6vw, 40px);
+      font-weight: 900;
+      line-height: 1.15;
+      color: #16222c;
+    }
+    p {
+      margin: 0 0 26px;
+      font-size: 15px;
+      color: #465761;
+      line-height: 1.6;
+    }
+    .notfound-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 24px;
+      border-radius: 999px;
+      background: #17575b;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 18px -6px rgba(23, 87, 91, 0.35);
+      transition: transform 0.16s ease, background-color 0.16s ease;
+    }
+    .btn-home:hover {
+      background: #124448;
+      transform: translateY(-2px);
+    }
+    .btn-home:focus-visible {
+      outline: 3px solid #16222c;
+      outline-offset: 3px;
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .notfound-chibi { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="notfound-card">
+    <img src="assets/img/Miku_02_sekai_sticker.png" alt="Chibi Hatsune Miku looking surprised" class="notfound-chibi" width="128" height="128" />
+    <span class="notfound-badge">Error 404 · Track Missing</span>
+    <h1>Off-Key Route!</h1>
+    <p>Looks like this page is not on the setlist. Let's get you back to Fatar Gaza's portfolio stage.</p>
+    <div class="notfound-actions">
+      <a href="/" class="btn-home">Back to Home ♪</a>
+    </div>
+  </main>
+</body>
+</html>
