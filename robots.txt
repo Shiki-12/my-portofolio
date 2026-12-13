@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://my-portofolio-gamma-nine.vercel.app/sitemap.xml
+Sitemap: https://fatargz.my.id/sitemap.xml

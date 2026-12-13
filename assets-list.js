@@ -4,7 +4,7 @@
  */
 (function (root) {
   root.PORTFOLIO_ASSETS = {
-    cacheVersion: 'v2',
+    cacheVersion: 'v4',
     loadingMessages: [
       'Tuning voice...',
       'Preparing stage...',
@@ -40,6 +40,8 @@
       'assets/img/miku_banner.webp',
       'assets/img/icon-on-student.webp',
       'assets/img/about-photo.webp',
+      'assets/img/favorite.webp',
+      'assets/img/about_her.png',
       'assets/img/contact.webp',
       'assets/img/miku_card2.webp',
       'assets/img/miku_card_tinted.webp',
@@ -63,6 +65,8 @@
       'assets/img/icons/icon-close-dark.png',
       'assets/img/icons/icon-external.png',
       'assets/img/icons/icon-github.png',
+      'assets/img/icons/icon-steam.svg',
+      'assets/img/icons/icon-instagram.svg',
       'assets/img/icons/icon-menu.png',
       'assets/img/icons/icon-music-note.png',
       'assets/img/icons/icon-negi.png',

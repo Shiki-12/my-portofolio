@@ -211,7 +211,7 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.02 }
     );
     revealEls.forEach((el) => revealObserver.observe(el));
   } else {
@@ -417,6 +417,7 @@
   // Wire section sticker paths from data.js
   const stickerMap = [
     ['sticker-about', DATA.images.sectionStickers.about],
+    ['sticker-about-her', DATA.images.sectionStickers.aboutHer],
     ['sticker-skills', DATA.images.sectionStickers.skills],
     ['sticker-projects', DATA.images.sectionStickers.projects],
     ['sticker-journey', DATA.images.sectionStickers.journey],
@@ -429,7 +430,7 @@
     }
   });
 
-  // About section
+  // About section (Slide 1: About Me + Slide 2: Favorite Person)
   document.getElementById('about-heading').textContent = DATA.about.heading;
   document.getElementById('about-subtitle').textContent = DATA.about.subtitle;
   document.getElementById('about-paragraphs').innerHTML = DATA.about.paragraphs
@@ -445,6 +446,147 @@
     `
     )
     .join('');
+
+  (function initAboutSlider() {
+    const shell = document.getElementById('about-slider-shell');
+    const viewport = document.getElementById('about-slider-viewport');
+    const track = document.getElementById('about-slider-track');
+    const slideFav = document.getElementById('about-slide-favorite');
+    const prevBtn = document.getElementById('about-prev-btn');
+    const nextBtn = document.getElementById('about-next-btn');
+    const dotsWrap = document.getElementById('about-dots');
+    const dots = document.querySelectorAll('.about-dot');
+    const fav = DATA.favoritePerson;
+
+    const isEnabled = Boolean(fav && fav.enabled);
+    if (!isEnabled) {
+      if (shell) shell.classList.add('is-single');
+      if (slideFav) slideFav.hidden = true;
+      if (prevBtn) prevBtn.hidden = true;
+      if (nextBtn) nextBtn.hidden = true;
+      if (dotsWrap) dotsWrap.hidden = true;
+      return;
+    }
+
+    // Populate Slide 2: My Favorite Person
+    document.getElementById('fav-heading').textContent = fav.name || 'My Favorite Person';
+    document.getElementById('fav-subtitle').textContent = fav.subtitle || '';
+    document.getElementById('fav-paragraphs').innerHTML = (Array.isArray(fav.paragraphs) ? fav.paragraphs : [])
+      .map((p) => `<p>${escapeHtml(p)}</p>`)
+      .join('');
+    document.getElementById('fav-info-cards').innerHTML = (Array.isArray(fav.infoCards) ? fav.infoCards : [])
+      .map(
+        (c) => `
+        <div class="fun-fact-card">
+          <span class="fun-fact-label">${escapeHtml(c.label)}</span>
+          <span class="fun-fact-value">${escapeHtml(c.value)}</span>
+        </div>
+      `
+      )
+      .join('');
+
+    const favSlot = document.getElementById('fav-image-slot');
+    const photoSrc = typeof fav.photo === 'string' ? fav.photo : (fav.photo && fav.photo.src) || 'assets/img/favorite.webp';
+    const photoAlt = (fav.photo && fav.photo.alt) || `Photo of ${fav.name || 'favorite person'}`;
+
+    function renderFavPlaceholder() {
+      if (!favSlot) return;
+      favSlot.innerHTML = `
+        <div class="fav-photo-placeholder">
+          <img src="assets/img/icons/heart-pink.png" alt="" aria-hidden="true" loading="lazy" />
+          <span class="fav-placeholder-path">${escapeHtml(photoSrc)}</span>
+          <p class="fav-placeholder-note">Placeholder photo — add your image file and set photoReady: true in data.js</p>
+        </div>
+      `;
+    }
+
+    if (favSlot) {
+      if (fav.photoReady && photoSrc) {
+        const img = document.createElement('img');
+        img.src = photoSrc;
+        img.alt = photoAlt;
+        img.loading = 'lazy';
+        img.addEventListener('error', renderFavPlaceholder, { once: true });
+        favSlot.innerHTML = '';
+        favSlot.appendChild(img);
+      } else {
+        renderFavPlaceholder();
+      }
+    }
+
+    let currentSlide = 0;
+    const totalSlides = 2;
+    const slideMeEl = document.querySelector('.about-slide-me');
+
+    function setAboutSlide(index) {
+      const target = ((index % totalSlides) + totalSlides) % totalSlides;
+      currentSlide = target;
+      if (track) {
+        track.style.transform = target === 0 ? 'translateX(0%)' : 'translateX(-50%)';
+      }
+      if (shell) {
+        shell.classList.toggle('is-slide-2', target === 1);
+      }
+      if (slideMeEl) slideMeEl.setAttribute('aria-hidden', String(target !== 0));
+      if (slideFav) slideFav.setAttribute('aria-hidden', String(target !== 1));
+      dots.forEach((d, idx) => {
+        const active = idx === target;
+        d.classList.toggle('active', active);
+        d.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => setAboutSlide(currentSlide - 1));
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => setAboutSlide(currentSlide + 1));
+    }
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        setAboutSlide(Number(dot.dataset.aboutSlide));
+      });
+    });
+
+    // Keyboard Left / Right arrow navigation when inside About slider
+    if (shell) {
+      shell.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          setAboutSlide(currentSlide - 1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          setAboutSlide(currentSlide + 1);
+        }
+      });
+    }
+
+    // Touch swipe support on mobile
+    if (viewport) {
+      let startX = 0;
+      let startY = 0;
+      viewport.addEventListener('touchstart', (e) => {
+        if (!e.touches || !e.touches.length) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      viewport.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+          setAboutSlide(dx < 0 ? currentSlide + 1 : currentSlide - 1);
+        }
+      }, { passive: true });
+    }
+
+    // Menu About links always open Slide 1
+    document.querySelectorAll('a[href="#about"]').forEach((link) => {
+      link.addEventListener('click', () => setAboutSlide(0));
+    });
+
+    setAboutSlide(0);
+  })();
 
   // Skills Bento Track Grid + Running Logo Strip
   document.getElementById('skills-grid').innerHTML = DATA.skills
@@ -557,7 +699,7 @@
     ...DATA.profile.websites.map((w) => ({
       label: w.label,
       url: w.url,
-      icon: 'assets/img/icons/icon-external.png'
+      icon: w.icon || 'assets/img/icons/icon-external.png'
     }))
   ];
 
