@@ -1,0 +1,32 @@
+# Reference & local source design files (not deployed)
+refrence/
+
+# Unused uncompressed / original source backups kept locally
+assets/img/about.png
+assets/img/background.png
+assets/img/contact.png
+assets/img/icon-on-student.png
+assets/img/loading.png
+assets/img/miku_banner.png
+assets/img/miku_card.png
+assets/img/miku_card2.png
+assets/img/miku_card_tinted.png
+assets/img/section/Hatsune Miku logo.jfif
+assets/img/icons/feature-singer.png
+assets/img/icons/icon-close-white.png
+assets/img/icons/icon-plus.png
+assets/img/icons/icon-user.png
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Environment, build & logs
+.env
+.env.*
+.vercel/
+node_modules/
+*.log

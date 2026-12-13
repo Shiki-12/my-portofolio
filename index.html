@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fatar Gaza — Frontend Developer &amp; DevOps</title>
+  <meta name="description" content="Fatar Gaza — Frontend Developer & DevOps portfolio themed around Hatsune Miku." />
+  <link rel="icon" type="image/svg+xml" href="assets/img/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
+  <style id="loading-inline-css">
+    body.is-loading {
+      overflow: hidden;
+    }
+    body.is-loading .bg-watermark,
+    body.is-loading .scroll-progress-wrap,
+    body.is-loading .site-header,
+    body.is-loading .page-main,
+    body.is-loading .site-footer {
+      opacity: 0;
+    }
+    .loading-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 22% 24%, rgba(255, 255, 255, 0.72) 0%, transparent 48%),
+        radial-gradient(circle at 80% 78%, rgba(255, 118, 168, 0.2) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 45%, #f0fdfd 0%, #c1f0f2 52%, #72d2d5 100%);
+      font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+      transition: transform 0.68s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.56s ease 0.1s;
+    }
+    .loading-screen.is-leaving {
+      transform: translateX(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .loading-screen[hidden] {
+      display: none;
+    }
+    .loading-ambient-orb {
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+      filter: blur(42px);
+      animation: loadingOrbPulse 4.6s ease-in-out infinite alternate;
+    }
+    .loading-orb-teal {
+      width: 360px;
+      height: 360px;
+      top: -80px;
+      right: -60px;
+      background: rgba(60, 174, 181, 0.28);
+    }
+    .loading-orb-pink {
+      width: 300px;
+      height: 300px;
+      bottom: -70px;
+      left: -50px;
+      background: rgba(255, 92, 147, 0.2);
+      animation-delay: 1.4s;
+    }
+    .loading-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      padding: 20px 16px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      text-align: center;
+      animation: loadingStageInRight 0.78s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .loading-logo {
+      display: block;
+      width: 265px;
+      max-width: 84%;
+      height: auto;
+      margin: 0 auto 26px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 22px rgba(23, 87, 91, 0.14));
+      animation: loadingLogoFloat 3.4s ease-in-out infinite;
+    }
+    .loading-bar-wrap {
+      position: relative;
+      padding-top: 38px;
+      margin-bottom: 14px;
+    }
+    .loading-bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.46);
+      backdrop-filter: blur(4px);
+      overflow: hidden;
+      box-shadow: inset 0 1px 4px rgba(18, 72, 77, 0.14);
+    }
+    .loading-bar-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3caeb5 0%, #65c9c7 52%, #ff5c93 100%);
+      background-size: 200% 100%;
+      animation: loadingBarGlow 2.4s linear infinite;
+      transition: width 0.14s linear;
+    }
+    .loading-chibi {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      pointer-events: none;
+      transition: left 0.14s linear;
+      filter: drop-shadow(0 3px 8px rgba(22, 34, 44, 0.2));
+      animation: loadingChibiStep 0.52s ease-in-out infinite;
+    }
+    .loading-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #134a4f;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+      overflow: hidden;
+    }
+    .loading-status {
+      display: inline-block;
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.24s ease;
+    }
+    .loading-status.is-msg-out {
+      transform: translateX(-28px);
+      opacity: 0;
+    }
+    .loading-status.is-msg-in {
+      animation: loadingMsgInRight 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .loading-percent {
+      font-variant-numeric: tabular-nums;
+      color: #e83878;
+      flex-shrink: 0;
+    }
+    @keyframes loadingStageInRight {
+      from { opacity: 0; transform: translateX(64px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes loadingMsgInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes loadingLogoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes loadingChibiStep {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-3px) rotate(4deg); }
+    }
+    @keyframes loadingBarGlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    @keyframes loadingOrbPulse {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      100% { transform: scale(1.08); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .loading-screen {
+        transition: opacity 0.2s ease;
+      }
+      .loading-screen.is-leaving {
+        transform: none;
+      }
+      .loading-card,
+      .loading-logo,
+      .loading-chibi,
+      .loading-bar-fill,
+      .loading-ambient-orb,
+      .loading-status.is-msg-in {
+        animation: none !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="style.css" media="print" onload="this.media='all';this.dataset.loaded='1'" />
+  <noscript><link rel="stylesheet" href="style.css" /></noscript>
+  <script defer src="assets-list.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body class="is-loading">
+  <!-- Full-Screen Teal Loading Screen -->
+  <div id="loading-screen" class="loading-screen" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <div class="loading-ambient-orb loading-orb-teal" aria-hidden="true"></div>
+    <div class="loading-ambient-orb loading-orb-pink" aria-hidden="true"></div>
+    <div class="loading-card">
+      <img src="assets/img/loading.webp" alt="SHIKI 21 · FATAR GAZA" class="loading-logo" fetchpriority="high" />
+      <div class="loading-bar-wrap">
+        <div class="loading-bar-track">
+          <div id="loading-bar-fill" class="loading-bar-fill"></div>
+        </div>
+        <img id="loading-chibi" src="assets/img/Miku_01_sekai_sticker.png" alt="" aria-hidden="true" class="loading-chibi" fetchpriority="high" />
+      </div>
+      <div class="loading-meta">
+        <span id="loading-status-text" class="loading-status is-msg-in">Tuning voice...</span>
+        <span id="loading-percent" class="loading-percent">0%</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      window.__MIKU_BOOT_TS = Date.now();
+      var el = document.getElementById('loading-screen');
+      var statusEl = document.getElementById('loading-status-text');
+
+      window.__MIKU_SET_STATUS = function (text) {
+        if (!statusEl || statusEl.textContent === text) return;
+        statusEl.classList.remove('is-msg-in');
+        statusEl.classList.add('is-msg-out');
+        setTimeout(function () {
+          statusEl.textContent = text;
+          statusEl.classList.remove('is-msg-out');
+          void statusEl.offsetWidth;
+          statusEl.classList.add('is-msg-in');
+        }, 230);
+      };
+
+      var msgs = ['Tuning voice...', 'Preparing stage...', 'Arranging 2D assets...', 'Syncing clean code...', 'Warming up Negi...'];
+      var idx = 0;
+      window.__MIKU_MSG_TIMER = setInterval(function () {
+        idx = (idx + 1) % msgs.length;
+        window.__MIKU_SET_STATUS(msgs[idx]);
+      }, 850);
+
+      window.__MIKU_HARD_CAP = setTimeout(function () {
+        if (typeof window.__MIKU_FINISH_LOADING === 'function') {
+          window.__MIKU_FINISH_LOADING();
+          return;
+        }
+        clearInterval(window.__MIKU_MSG_TIMER);
+        if (el) {
+          el.classList.add('is-leaving');
+          setTimeout(function () { el.hidden = true; }, 700);
+        }
+        document.body.classList.remove('is-loading');
+      }, 9800);
+    })();
+  </script>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-wrap" aria-hidden="true">
+    <div id="scroll-progress-fill" class="scroll-progress-fill"></div>
+  </div>
+
+  <!-- Full-Width Faded Ambient Background -->
+  <div class="bg-watermark" aria-hidden="true">
+    <img id="bg-ambient-img" src="assets/img/background.webp" alt="" class="bg-watermark-img" />
+    <img src="assets/img/icons/heart-watermark.png" alt="" class="bg-heart bg-heart-1" />
+    <img src="assets/img/icons/heart-watermark.png" alt="" class="bg-heart bg-heart-2" />
+  </div>
+
+  <!-- Sticky Full-Width Header -->
+  <header id="site-header" class="site-header">
+    <div class="header-inner">
+      <!-- Left: Avatar & GitHub -->
+      <div class="header-left">
+        <a href="#home" class="avatar-btn" title="Fatar Gaza — Avatar art by yosk6000" aria-label="Fatar Gaza Home">
+          <img id="header-avatar" src="assets/img/miku-avatar.jpg" alt="Hatsune Miku avatar art by yosk6000" />
+        </a>
+        <a
+          id="header-github"
+          href="https://github.com/Shiki-12"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="icon-square-btn"
+          title="GitHub — Shiki-12"
+          aria-label="GitHub Profile Shiki-12"
+        >
+          <img src="assets/img/icons/icon-github.png" alt="" aria-hidden="true" />
+        </a>
+      </div>
+
+      <!-- Center: Desktop Navigation -->
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <!-- Right: CTA Buttons & Mobile Hamburger -->
+      <div class="header-right">
+        <a href="#projects" class="btn-outline-pill header-cta">Projects</a>
+        <a href="#contact" class="btn-aqua-pill header-cta">Contact me</a>
+        <button
+          id="btn-hamburger"
+          type="button"
+          class="hamburger-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          title="Menu"
+        >
+          <img src="assets/img/icons/icon-menu.png" alt="" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation" hidden>
+      <a href="#home" class="mobile-nav-link active" data-section="home">Home</a>
+      <a href="#about" class="mobile-nav-link" data-section="about">About</a>
+      <a href="#skills" class="mobile-nav-link" data-section="skills">Skills</a>
+      <a href="#projects" class="mobile-nav-link" data-section="projects">Projects</a>
+      <a href="#contact" class="mobile-nav-link" data-section="contact">Contact</a>
+      <div class="mobile-drawer-actions">
+        <a href="#projects" class="btn-outline-pill">Projects</a>
+        <a href="#contact" class="btn-aqua-pill">Contact me</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <!-- ================================================================= -->
+    <!-- SECTION 1: HOME (Dashboard First Screen)                          -->
+    <!-- ================================================================= -->
+    <section id="home" class="section-home" aria-label="Home Dashboard">
+      <div class="hero-outer">
+        <div class="hero-card">
+          <div class="hero-wave" aria-hidden="true"></div>
+          <div class="hero-sparkles" aria-hidden="true">
+            <span class="sparkle-dot" style="left:6%; top:18%; --dur:3.2s; --del:0.1s;"></span>
+            <span class="sparkle-dot" style="left:14%; top:10%; --dur:4.1s; --del:0.7s;"></span>
+            <span class="sparkle-dot" style="left:23%; top:22%; --dur:3.6s; --del:0.3s;"></span>
+            <span class="sparkle-dot" style="left:31%; top:12%; --dur:4.5s; --del:1.1s;"></span>
+            <span class="sparkle-dot" style="left:39%; top:28%; --dur:3.1s; --del:0.5s;"></span>
+            <span class="sparkle-dot" style="left:45%; top:10%; --dur:3.8s; --del:1.4s;"></span>
+            <span class="sparkle-dot" style="left:50%; top:38%; --dur:4.3s; --del:0.2s;"></span>
+            <span class="sparkle-dot" style="left:54%; top:16%; --dur:3.4s; --del:0.9s;"></span>
+            <span class="sparkle-dot" style="left:59%; top:32%; --dur:4.0s; --del:1.6s;"></span>
+            <span class="sparkle-dot" style="left:64%; top:13%; --dur:3.7s; --del:0.4s;"></span>
+            <span class="sparkle-dot" style="left:42%; top:62%; --dur:3.9s; --del:1.2s;"></span>
+            <span class="sparkle-dot" style="left:48%; top:81%; --dur:3.3s; --del:0.6s;"></span>
+            <span class="sparkle-dot" style="left:56%; top:70%; --dur:4.2s; --del:1.5s;"></span>
+            <span class="sparkle-dot" style="left:35%; top:82%; --dur:4.4s; --del:1.0s;"></span>
+            <span class="sparkle-dot" style="left:19%; top:74%; --dur:4.0s; --del:1.3s;"></span>
+            <span class="sparkle-dot" style="left:9%; top:65%; --dur:3.8s; --del:0.9s;"></span>
+          </div>
+
+          <div class="hero-content">
+            <div class="hero-brand-row">
+              <img
+                src="assets/img/icons/miku-logo-jp.png"
+                alt="Hatsune Miku"
+                class="hero-jp-logo"
+              />
+              <span id="hero-slide-badge" class="hero-slide-badge">Intro</span>
+            </div>
+
+            <div id="hero-text-block" class="hero-text-block">
+              <p id="hero-role" class="hero-role">Frontend Developer &amp; DevOps</p>
+              <h1 id="hero-title" class="hero-title">Fatar Gaza</h1>
+              <p id="hero-desc" class="hero-desc">
+                Wanting to be a skilled programmer, but reluctant to code.
+              </p>
+
+              <div class="hero-cta-row">
+                <a id="hero-cta-btn" href="#projects" class="hero-cta-link">
+                  See my projects
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-dots" role="tablist" aria-label="Hero Slides">
+              <button type="button" class="slide-dot active" data-slide="0" aria-label="Slide 1: Introduction"></button>
+              <button type="button" class="slide-dot" data-slide="1" aria-label="Slide 2: Featured Projects"></button>
+              <button type="button" class="slide-dot" data-slide="2" aria-label="Slide 3: Tagline"></button>
+            </div>
+          </div>
+
+          <div class="hero-spacer" aria-hidden="true"></div>
+
+          <!-- Mobile Hero Miku -->
+          <div class="hero-miku-mobile">
+            <button type="button" class="hero-miku-trigger" aria-label="Play Miku sparkle burst">
+              <img
+                id="hero-miku-img-mobile"
+                src="assets/img/miku_banner.webp"
+                alt="Hatsune Miku holding a Pocky stick and making a heart with her hands"
+                class="hero-miku-img"
+              />
+            </button>
+          </div>
+        </div>
+
+        <!-- Desktop Pop-out Miku (interactive click spawns hearts & music notes) -->
+        <div class="hero-miku-desktop">
+          <img src="assets/img/icons/heart-pink.png" alt="" aria-hidden="true" class="hero-heart hero-heart-1" />
+          <img src="assets/img/icons/heart-pink.png" alt="" aria-hidden="true" class="hero-heart hero-heart-2" />
+          <div id="hero-burst-layer" class="hero-burst-layer" aria-hidden="true"></div>
+          <button type="button" id="hero-miku-trigger" class="hero-miku-trigger" aria-label="Click Hatsune Miku for hearts and music notes">
+            <img
+              id="hero-miku-img"
+              src="assets/img/miku_banner.webp"
+              alt="Hatsune Miku holding a Pocky stick and making a heart with her hands"
+              class="hero-miku-img"
+            />
+          </button>
+        </div>
+      </div>
+
+      <!-- Dashboard 4-Column Bottom Grid -->
+      <div class="dashboard-grid">
+        <!-- Col 1: Miku Gallery -->
+        <div class="dash-col dash-gallery">
+          <div>
+            <button id="btn-gallery-header" type="button" class="section-mini-heading">
+              <span>Miku Gallery</span>
+              <img src="assets/img/icons/icon-chevron-right.png" alt="" aria-hidden="true" />
+            </button>
+            <div id="dashboard-gallery-cards" class="gallery-pair"></div>
+          </div>
+          <button id="btn-view-more-gallery" type="button" class="view-more-btn">
+            View Gallery
+          </button>
+        </div>
+
+        <!-- Col 2: Quick Search (Filters Projects) -->
+        <div class="dash-col dash-search">
+          <h2 class="dash-heading">Quick Search</h2>
+          <div id="quick-search-list" class="quick-search-list"></div>
+        </div>
+
+        <!-- Col 3: Two Chibi Stickers (no × buttons) -->
+        <div class="dash-col dash-chibis">
+          <div id="chibi-card-1" class="chibi-card">
+            <img src="assets/img/Miku_01_sekai_sticker.png" alt="Waving chibi Hatsune Miku sticker" class="chibi-sticker" loading="lazy" />
+          </div>
+
+          <div id="chibi-card-2" class="chibi-card">
+            <img src="assets/img/Miku_02_sekai_sticker.png" alt="Smiling chibi Hatsune Miku sticker" class="chibi-sticker" loading="lazy" />
+          </div>
+        </div>
+
+        <!-- Col 4: Repo Count, Status XII SIJA 2, Philosophy Card -->
+        <div class="dash-col dash-highlights">
+          <a href="#projects" class="info-card">
+            <div class="info-icon-box">
+              <img src="assets/img/icons/feature-01.png" alt="01" loading="lazy" />
+            </div>
+            <div class="info-text">
+              <h3><span id="repo-count-badge">--</span> Public Repos</h3>
+              <p>All of my projects from GitHub @Shiki-12.</p>
+            </div>
+          </a>
+
+          <a href="#journey" class="info-card">
+            <div class="info-icon-box">
+              <img id="student-card-icon" src="assets/img/icon-on-student.webp" alt="Student status" class="rounded-full student-avatar-icon" loading="lazy" />
+            </div>
+            <div class="info-text">
+              <h3 id="card-status-title">Student, XII SIJA 2</h3>
+              <p id="card-status-sub">Frontend Developer &amp; DevOps explorer.</p>
+            </div>
+          </a>
+
+          <button id="btn-tagline-chime" type="button" class="info-card">
+            <div class="info-icon-box">
+              <img src="assets/img/icons/feature-song.png" alt="Tagline" loading="lazy" />
+            </div>
+            <div class="info-text">
+              <h3>Philosophy</h3>
+              <p id="card-tagline-text">The supremacy of 2D characters and clean code.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bouncing Scroll Down Indicator -->
+      <div class="scroll-down-wrap">
+        <a href="#about" class="scroll-down-btn" aria-label="Scroll down to About section">
+          <span>Scroll down</span>
+          <span class="scroll-down-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Angled Running Ribbon Divider 1 + Peeking Left Chibi -->
+    <div class="ribbon-bridge" aria-hidden="true">
+      <div id="peek-left-slot" class="peek-chibi peek-left reveal-peek"></div>
+      <div class="angled-ribbon ribbon-tilt-left">
+        <div class="ribbon-track" data-ribbon-track></div>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- SECTION 2: ABOUT                                                  -->
+    <!-- ================================================================= -->
+    <section id="about" class="portfolio-section section-about">
+      <div class="about-grid has-sticker">
+        <img
+          id="sticker-about"
+          src="assets/img/section/about-me.png"
+          alt=""
+          aria-hidden="true"
+          class="section-sticker sticker-about"
+          loading="lazy"
+        />
+        <div class="about-text reveal-slide-left">
+          <span class="section-eyebrow">01 · About</span>
+          <h2 id="about-heading" class="section-title">About Me</h2>
+          <p id="about-subtitle" class="section-subtitle"></p>
+          <div id="about-paragraphs" class="about-paragraphs"></div>
+          <div id="about-fun-facts" class="fun-facts-grid"></div>
+        </div>
+
+        <div class="about-visual reveal-slide-right">
+          <div id="about-image-slot" class="about-frame"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- SECTION 3: SKILLS (Bento Track Layout + Marquee Strip)            -->
+    <!-- ================================================================= -->
+    <section id="skills" class="portfolio-section section-skills">
+      <div class="section-header-with-sticker reveal-pop">
+        <div class="section-header-center">
+          <span class="section-eyebrow">02 · Stack &amp; Tools</span>
+          <h2 class="section-title">Skills &amp; Technologies</h2>
+          <p class="section-subtitle">Track-themed bento board with local tech logos and interactive equalizers ♪</p>
+        </div>
+        <img
+          id="sticker-skills"
+          src="assets/img/section/skill.png"
+          alt=""
+          aria-hidden="true"
+          class="section-sticker sticker-skills"
+          loading="lazy"
+        />
+      </div>
+
+      <div id="skills-grid" class="skills-bento-grid"></div>
+
+      <!-- Running Logo Marquee Strip -->
+      <div class="skills-marquee-wrap" aria-label="Technology logos marquee">
+        <div id="skills-marquee-track" class="skills-marquee-track"></div>
+      </div>
+    </section>
+
+    <!-- Angled Running Ribbon Divider 2 + Peeking Right Chibi -->
+    <div class="ribbon-bridge" aria-hidden="true">
+      <div class="angled-ribbon ribbon-tilt-right">
+        <div class="ribbon-track reverse" data-ribbon-track></div>
+      </div>
+      <div id="peek-right-slot" class="peek-chibi peek-right reveal-peek"></div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- SECTION 4: PROJECTS (GitHub API + Album/CD Hover)                 -->
+    <!-- ================================================================= -->
+    <section id="projects" class="portfolio-section section-projects">
+      <div class="projects-header reveal-pop">
+        <div class="projects-header-text">
+          <span class="section-eyebrow">03 · Discography &amp; Code</span>
+          <h2 class="section-title">GitHub Projects</h2>
+          <p class="section-subtitle">Album-style repository showcase from <strong id="projects-owner-label">@Shiki-12</strong></p>
+        </div>
+        <div class="projects-header-right">
+          <img
+            id="sticker-projects"
+            src="assets/img/section/code-github.png"
+            alt=""
+            aria-hidden="true"
+            class="section-sticker sticker-projects"
+            loading="lazy"
+          />
+          <div id="projects-status-pill" class="projects-status-pill">Loading repositories...</div>
+        </div>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="projects-controls">
+        <label class="search-input-wrap" aria-label="Search projects">
+          <img src="assets/img/icons/icon-search-dark.png" alt="" aria-hidden="true" />
+          <input
+            id="project-search"
+            type="search"
+            placeholder="Search by name, description, or language..."
+            autocomplete="off"
+          />
+        </label>
+
+        <select id="project-lang" class="filter-select" aria-label="Filter by programming language">
+          <option value="ALL">All Languages</option>
+        </select>
+
+        <select id="project-sort" class="filter-select" aria-label="Sort repositories">
+          <option value="updated">Sort: Recently Updated</option>
+          <option value="stars">Sort: Most Stars</option>
+        </select>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="projects-grid"></div>
+
+      <!-- Empty Search State -->
+      <div id="projects-empty" class="projects-empty" hidden>
+        <div id="empty-image-slot" class="empty-image-slot"></div>
+        <h3>No matching tracks found!</h3>
+        <p>Chibi Miku checked the whole shelf and couldn't find a repository matching your filter.</p>
+        <button id="btn-reset-projects" type="button" class="btn-aqua-pill">Reset filters</button>
+      </div>
+
+      <!-- Load More -->
+      <div class="projects-footer-actions">
+        <button id="btn-load-more-projects" type="button" class="btn-outline-pill" hidden>
+          Load more
+        </button>
+      </div>
+    </section>
+
+    <!-- Angled Running Ribbon Divider 3 -->
+    <div class="ribbon-bridge" aria-hidden="true">
+      <div class="angled-ribbon ribbon-tilt-left">
+        <div class="ribbon-track" data-ribbon-track></div>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- SECTION 5: JOURNEY (Scroll-Drawn Timeline)                        -->
+    <!-- ================================================================= -->
+    <section id="journey" class="portfolio-section section-journey">
+      <div class="section-header-with-sticker reveal-pop">
+        <div class="section-header-center">
+          <span class="section-eyebrow">04 · Timeline</span>
+          <h2 class="section-title">My Journey</h2>
+          <p class="section-subtitle">Tracking milestones as you scroll down the timeline.</p>
+        </div>
+        <img
+          id="sticker-journey"
+          src="assets/img/section/journey.png"
+          alt=""
+          aria-hidden="true"
+          class="section-sticker sticker-journey"
+          loading="lazy"
+        />
+      </div>
+
+      <div id="journey-timeline" class="journey-timeline">
+        <div class="timeline-track" aria-hidden="true">
+          <div id="timeline-line-fill" class="timeline-line-fill"></div>
+        </div>
+        <div id="journey-items" class="journey-items"></div>
+      </div>
+    </section>
+
+    <!-- Angled Running Ribbon Divider 4 -->
+    <div class="ribbon-bridge" aria-hidden="true">
+      <div class="angled-ribbon ribbon-tilt-right">
+        <div class="ribbon-track reverse" data-ribbon-track></div>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- SECTION 6: CONTACT                                                -->
+    <!-- ================================================================= -->
+    <section id="contact" class="portfolio-section section-contact">
+      <div class="contact-card has-sticker">
+        <img
+          id="sticker-contact"
+          src="assets/img/section/say-hello.png"
+          alt=""
+          aria-hidden="true"
+          class="section-sticker sticker-contact"
+          loading="lazy"
+        />
+        <div class="contact-visual">
+          <div id="contact-image-slot" class="contact-image-slot"></div>
+        </div>
+
+        <div class="contact-content">
+          <span class="section-eyebrow">05 · Say Hello</span>
+          <h2 class="section-title">Let's Connect!</h2>
+          <p class="section-subtitle">
+            Want to collaborate on a frontend project, DevOps setup, or chat about 2D aesthetics? Copy my email or reach out via my links below.
+          </p>
+
+          <div class="copy-email-wrap">
+            <button id="btn-copy-email" type="button" class="btn-aqua-pill copy-email-btn">
+              <span id="contact-email-text">fatargaza21@gmail.com</span>
+              <span class="copy-badge">Copy Email</span>
+            </button>
+            <div id="email-hearts-layer" class="email-hearts-layer" aria-hidden="true"></div>
+          </div>
+
+          <div id="contact-links" class="contact-links"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/img/icons/miku-logo-jp.png" alt="初音ミク" class="footer-jp-logo" />
+        <div class="footer-miku-text">
+          <span id="footer-logo-jp" class="footer-miku-kanji">初音ミク</span>
+          <span id="footer-logo-sub" class="footer-miku-sub">HATSUNE MIKU · VOCALOID 01</span>
+        </div>
+      </div>
+
+      <div class="footer-credits">
+        <p id="footer-copyright" class="footer-copy"></p>
+        <p id="footer-artist-credit" class="footer-artist"></p>
+      </div>
+
+      <button
+        id="btn-back-to-top"
+        type="button"
+        class="negi-top-btn"
+        aria-label="Back to top"
+        title="Back to top (Negi!)"
+      >
+        <img src="assets/img/icons/icon-negi.png" alt="Negi green onion" />
+        <span>Back to top</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Reusable Modal -->
+  <div id="app-modal" class="app-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Details</h3>
+        <button id="modal-close" type="button" class="modal-close-btn" aria-label="Close modal">
+          <img src="assets/img/icons/icon-close-dark.png" alt="" aria-hidden="true" />
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toast-text">Notification</span>
+  </div>
+
+  <!-- Scripts loaded via defer in head -->
+</body>
+</html>
