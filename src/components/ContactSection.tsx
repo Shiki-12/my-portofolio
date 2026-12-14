@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 
 interface ContactSectionProps {
@@ -16,7 +16,25 @@ interface HeartParticle {
 }
 
 export default function ContactSection({ onShowToast }: ContactSectionProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [inView, setInView] = useState(false);
   const [hearts, setHearts] = useState<HeartParticle[]>([]);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || !("IntersectionObserver" in window)) {
+      setInView(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => setInView(entry.isIntersecting));
+      },
+      { rootMargin: "100px 0px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   const linkItems = [
     {
@@ -69,7 +87,11 @@ export default function ContactSection({ onShowToast }: ContactSectionProps) {
   };
 
   return (
-    <section id="contact" className="portfolio-section section-contact">
+    <section
+      id="contact"
+      ref={sectionRef}
+      className={`portfolio-section section-contact${inView ? " is-inview" : " is-offscreen"}`}
+    >
       <div className="contact-card has-sticker">
         <img
           id="sticker-contact"

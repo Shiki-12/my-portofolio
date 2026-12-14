@@ -1,14 +1,33 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 
 export default function SkillsSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [inView, setInView] = useState(true);
   const allSkills = PORTFOLIO_DATA.skills.flatMap((g) => g.items);
   const marqueeItems = [...allSkills, ...allSkills];
 
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || !("IntersectionObserver" in window)) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => setInView(entry.isIntersecting));
+      },
+      { rootMargin: "120px 0px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   return (
-    <section id="skills" className="portfolio-section section-skills">
+    <section
+      id="skills"
+      ref={sectionRef}
+      className={`portfolio-section section-skills${inView ? " is-inview" : " is-offscreen"}`}
+    >
       <div className="section-header-with-sticker reveal-pop">
         <div className="section-header-center">
           <span className="section-eyebrow">02 · Stack &amp; Tools</span>
@@ -59,10 +78,10 @@ export default function SkillsSection() {
         ))}
       </div>
 
-      <div className="skills-marquee-wrap" aria-label="Technology logos marquee">
+      <div className="skills-marquee-wrap" aria-hidden="true">
         <div id="skills-marquee-track" className="skills-marquee-track">
           {marqueeItems.map((item, idx) => (
-            <span key={`${item.name}-${idx}`} className="marquee-tech-item">
+            <span key={`${item.name}-${idx}`} className="marquee-tech-item" aria-hidden="true">
               <img src={item.icon} alt="" aria-hidden="true" />
               <span>{item.name}</span>
             </span>

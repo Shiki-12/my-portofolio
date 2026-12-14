@@ -8,10 +8,11 @@ import HeroDashboard from "./HeroDashboard";
 import RibbonDivider from "./RibbonDivider";
 import AboutSection from "./AboutSection";
 import SkillsSection from "./SkillsSection";
-import ProjectsSection from "./ProjectsSection";
+import ProjectsSection, { mergeWithPinnedRepos } from "./ProjectsSection";
 import JourneySection from "./JourneySection";
 import ContactSection from "./ContactSection";
 import FooterSection from "./FooterSection";
+import NowPlayingPlayer from "./NowPlayingPlayer";
 
 interface ModalState {
   open: boolean;
@@ -21,13 +22,17 @@ interface ModalState {
 
 export default function PortfolioApp() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isScrolling, setIsScrolling] = useState(false);
   const [scrollPct, setScrollPct] = useState(0);
   const [timelineFillPct, setTimelineFillPct] = useState(0);
   const [activeSection, setActiveSection] = useState("home");
   const [aboutSlide, setAboutSlide] = useState(0);
   const [projectSearch, setProjectSearch] = useState("");
-  const [repoCount, setRepoCount] = useState<number | null>(null);
+  const [repoCount, setRepoCount] = useState<number>(() =>
+    mergeWithPinnedRepos(PORTFOLIO_DATA.fallbackProjects).length
+  );
   const [cvUrlAvailable, setCvUrlAvailable] = useState<string | null>(null);
+  const scrollIdleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [toastMsg, setToastMsg] = useState("Notification");
   const [toastVisible, setToastVisible] = useState(false);
@@ -98,12 +103,22 @@ export default function PortfolioApp() {
       }
     };
 
+    const onScrollEvent = () => {
+      setIsScrolling(true);
+      if (scrollIdleTimerRef.current) clearTimeout(scrollIdleTimerRef.current);
+      scrollIdleTimerRef.current = setTimeout(() => {
+        setIsScrolling(false);
+      }, 240);
+      updateScroll();
+    };
+
     updateScroll();
-    window.addEventListener("scroll", updateScroll, { passive: true });
+    window.addEventListener("scroll", onScrollEvent, { passive: true });
     window.addEventListener("resize", updateScroll, { passive: true });
     return () => {
-      window.removeEventListener("scroll", updateScroll);
+      window.removeEventListener("scroll", onScrollEvent);
       window.removeEventListener("resize", updateScroll);
+      if (scrollIdleTimerRef.current) clearTimeout(scrollIdleTimerRef.current);
     };
   }, []);
 
@@ -243,13 +258,13 @@ export default function PortfolioApp() {
           onPlayChime={playMikuChime}
         />
 
-        <RibbonDivider tilt="left" peekSide="left" />
+        <RibbonDivider tilt="left" peekSide="left" isScrolling={isScrolling} />
 
         <AboutSection activeSlide={aboutSlide} onSlideChange={setAboutSlide} />
 
         <SkillsSection />
 
-        <RibbonDivider tilt="right" reverse peekSide="right" />
+        <RibbonDivider tilt="right" reverse peekSide="right" isScrolling={isScrolling} />
 
         <ProjectsSection
           searchQuery={projectSearch}
@@ -257,16 +272,27 @@ export default function PortfolioApp() {
           onRepoCountChange={setRepoCount}
         />
 
-        <RibbonDivider tilt="left" />
+        <RibbonDivider tilt="left" isScrolling={isScrolling} />
 
-        <JourneySection timelineRef={timelineRef} timelineFillPct={timelineFillPct} />
+        <JourneySection
+          timelineRef={timelineRef}
+          timelineFillPct={timelineFillPct}
+          isScrolling={isScrolling}
+        />
 
-        <RibbonDivider tilt="right" reverse />
+        <RibbonDivider tilt="right" reverse isScrolling={isScrolling} />
 
         <ContactSection onShowToast={showToast} />
       </main>
 
       <FooterSection />
+
+      <NowPlayingPlayer
+        activeSection={activeSection}
+        scrollPct={scrollPct}
+        isScrolling={isScrolling}
+        onAboutSelected={openAboutSlideOne}
+      />
 
       <div
         id="app-modal"

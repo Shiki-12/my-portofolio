@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { PORTFOLIO_DATA, type RepoItem } from "@/data/portfolio";
 
-const CACHE_KEY = "miku_porto_gh_repos_v4";
+const CACHE_KEY = "miku_porto_gh_repos_v5";
 const CACHE_TTL_MS = 60 * 60 * 1000;
 const PAGE_SIZE = 6;
 
@@ -13,17 +13,20 @@ interface ProjectsSectionProps {
   onRepoCountChange: (count: number) => void;
 }
 
-function mergeWithPinnedRepos(rawRepos: RepoItem[]): RepoItem[] {
+export function mergeWithPinnedRepos(rawRepos: RepoItem[]): RepoItem[] {
   const clean = rawRepos.filter((r) => !r.fork).map((r) => ({ ...r }));
   const byName = new Map(clean.map((r) => [r.name, r]));
   PORTFOLIO_DATA.fallbackProjects.forEach((fb) => {
-    if (!PORTFOLIO_DATA.featuredRepoNames.includes(fb.name)) return;
     const existing = byName.get(fb.name);
     if (!existing) {
-      clean.push({ ...fb });
-    } else if (!existing.homepage && fb.homepage) {
-      existing.homepage = fb.homepage;
+      if (PORTFOLIO_DATA.featuredRepoNames.includes(fb.name)) {
+        clean.push({ ...fb });
+      }
+      return;
     }
+    if (!existing.homepage && fb.homepage) existing.homepage = fb.homepage;
+    if (!existing.techTags && fb.techTags) existing.techTags = fb.techTags;
+    if (!existing.screenshot && fb.screenshot) existing.screenshot = fb.screenshot;
   });
   return clean;
 }
@@ -46,6 +49,10 @@ export default function ProjectsSection({
   const [langFilter, setLangFilter] = useState("ALL");
   const [sortBy, setSortBy] = useState<"updated" | "stars">("updated");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  const cardRefs = useRef<Map<string, HTMLElement>>(new Map());
+  const prevRectsRef = useRef<Map<string, { left: number; top: number }>>(new Map());
+  const prevFilterSigRef = useRef<string>("");
 
   useEffect(() => {
     let active = true;
@@ -127,7 +134,9 @@ export default function ProjectsSection({
       if (repo.fork) return false;
       if (langFilter !== "ALL" && (repo.language || "Unknown") !== langFilter) return false;
       if (!q) return true;
-      const haystack = `${repo.name} ${repo.description || ""} ${repo.language || ""}`.toLowerCase();
+      const haystack = `${repo.name} ${repo.description || ""} ${repo.language || ""} ${(
+        repo.techTags || []
+      ).join(" ")}`.toLowerCase();
       return haystack.includes(q);
     });
 
@@ -151,6 +160,63 @@ export default function ProjectsSection({
   }, [allRepos, langFilter, searchQuery, sortBy]);
 
   const visibleSlice = filteredRepos.slice(0, visibleCount);
+  const filterSignature = `${searchQuery}|${langFilter}|${sortBy}|${visibleCount}`;
+
+  // Smooth FLIP transition for grid cards when filtering/sorting (transform + opacity only)
+  useLayoutEffect(() => {
+    const prefersReduced =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prevRects = prevRectsRef.current;
+    const filterChanged =
+      prevFilterSigRef.current !== "" && prevFilterSigRef.current !== filterSignature;
+
+    const nextRects = new Map<string, { left: number; top: number }>();
+    const sx = window.scrollX || 0;
+    const sy = window.scrollY || 0;
+
+    visibleSlice.forEach((repo) => {
+      const el = cardRefs.current.get(repo.name);
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const cur = { left: r.left + sx, top: r.top + sy };
+      nextRects.set(repo.name, cur);
+
+      if (filterChanged && !prefersReduced) {
+        const old = prevRects.get(repo.name);
+        if (old) {
+          const dx = old.left - cur.left;
+          const dy = old.top - cur.top;
+          if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+            el.style.transition = "none";
+            el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                el.style.transition =
+                  "transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease";
+                el.style.transform = "";
+              });
+            });
+          }
+        } else {
+          el.style.transition = "none";
+          el.style.opacity = "0";
+          el.style.transform = "translate3d(0, 14px, 0) scale(0.97)";
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              el.style.transition =
+                "transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease";
+              el.style.opacity = "1";
+              el.style.transform = "";
+            });
+          });
+        }
+      }
+    });
+
+    prevRectsRef.current = nextRects;
+    prevFilterSigRef.current = filterSignature;
+  }, [filterSignature, visibleSlice]);
 
   const handleReset = () => {
     onSearchChange("");
@@ -241,13 +307,39 @@ export default function ProjectsSection({
           const desc = repo.description || "No repository description provided.";
           const stars = Number.isFinite(repo.stargazers_count) ? repo.stargazers_count : 0;
           const trackNum = String(idx + 1).padStart(2, "0");
+          const hasPreview = Boolean(isFeatured && repo.screenshot);
+          const isDriveLink = Boolean(
+            repo.homepage && /\/\/(drive|docs)\.google\.com/i.test(repo.homepage)
+          );
 
           return (
-            <article key={repo.name} className="project-album-card">
+            <article
+              key={repo.name}
+              ref={(el) => {
+                if (el) cardRefs.current.set(repo.name, el);
+                else cardRefs.current.delete(repo.name);
+              }}
+              className="project-album-card"
+            >
               <div>
                 <div className="album-stage">
                   <div className="album-cd" aria-hidden="true" />
-                  <div className={`album-cover${isFeatured ? " is-featured" : ""}`}>
+                  <div
+                    className={`album-cover${isFeatured ? " is-featured" : ""}${
+                      hasPreview ? " has-preview" : ""
+                    }`}
+                  >
+                    {hasPreview && repo.screenshot ? (
+                      <>
+                        <img
+                          src={repo.screenshot}
+                          alt={`Screenshot preview of ${repo.name}`}
+                          className="album-cover-preview"
+                          loading="lazy"
+                        />
+                        <div className="album-cover-scrim" aria-hidden="true" />
+                      </>
+                    ) : null}
                     <div className="album-cover-top">
                       <span className={`album-track-badge${isFeatured ? " featured" : ""}`}>
                         {isFeatured ? "★ Featured" : `Track ${trackNum}`}
@@ -257,6 +349,15 @@ export default function ProjectsSection({
                     <h3 className="album-title">{repo.name}</h3>
                   </div>
                 </div>
+                {isFeatured && repo.techTags?.length ? (
+                  <div className="album-tech-tags" aria-label={`Technologies used in ${repo.name}`}>
+                    {repo.techTags.map((tag) => (
+                      <span key={tag} className="album-tech-tag">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
                 <p className="album-desc">{desc}</p>
               </div>
 
@@ -275,9 +376,13 @@ export default function ProjectsSection({
                       target="_blank"
                       rel="noopener noreferrer"
                       className="album-link album-demo-link"
-                      aria-label={`Demo: Open live preview for ${repo.name}`}
+                      aria-label={
+                        isDriveLink
+                          ? `Files: Open project files for ${repo.name}`
+                          : `Demo: Open live preview for ${repo.name}`
+                      }
                     >
-                      <span>Demo</span>
+                      <span>{isDriveLink ? "Files" : "Demo"}</span>
                       <img src="/assets/img/icons/icon-external.png" alt="" aria-hidden="true" loading="lazy" />
                     </a>
                   ) : null}

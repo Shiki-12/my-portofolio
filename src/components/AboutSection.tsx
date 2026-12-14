@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type TouchEvent } from "react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 
 interface AboutSectionProps {
@@ -8,13 +8,39 @@ interface AboutSectionProps {
   onSlideChange: (idx: number) => void;
 }
 
+const SLIDE_HEARTS = [
+  { left: "12%", top: "18%", size: 18, dur: "3.4s", del: "0s" },
+  { left: "44%", top: "12%", size: 14, dur: "4.1s", del: "0.7s" },
+  { left: "84%", top: "20%", size: 20, dur: "3.7s", del: "0.3s" },
+  { left: "58%", top: "76%", size: 15, dur: "4.3s", del: "1.1s" },
+  { left: "90%", top: "68%", size: 17, dur: "3.5s", del: "0.5s" },
+];
+
 export default function AboutSection({ activeSlide, onSlideChange }: AboutSectionProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [inView, setInView] = useState(false);
   const fav = PORTFOLIO_DATA.favoritePerson;
   const isEnabled = Boolean(fav && fav.enabled);
   const [favImgError, setFavImgError] = useState(false);
 
   const touchStartX = useRef(0);
   const touchStartY = useRef(0);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || !("IntersectionObserver" in window)) {
+      setInView(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => setInView(entry.isIntersecting));
+      },
+      { rootMargin: "100px 0px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   const totalSlides = 2;
   const goTo = (index: number) => {
@@ -52,7 +78,11 @@ export default function AboutSection({ activeSlide, onSlideChange }: AboutSectio
   const showRealFavPhoto = Boolean(fav.photoReady && fav.photo && !favImgError);
 
   return (
-    <section id="about" className="portfolio-section section-about">
+    <section
+      id="about"
+      ref={sectionRef}
+      className={`portfolio-section section-about${inView ? " is-inview" : " is-offscreen"}`}
+    >
       <div
         id="about-slider-shell"
         className={`about-slider-shell has-sticker${!isEnabled ? " is-single" : ""}${
@@ -153,8 +183,30 @@ export default function AboutSection({ activeSlide, onSlideChange }: AboutSectio
                 aria-hidden={activeSlide !== 1}
               >
                 <div className="about-grid">
+                  {activeSlide === 1 && inView ? (
+                    <div className="about-fav-hearts" aria-hidden="true">
+                      {SLIDE_HEARTS.map((h, i) => (
+                        <img
+                          key={i}
+                          src="/assets/img/icons/heart-pink.png"
+                          alt=""
+                          className="about-fav-heart"
+                          style={
+                            {
+                              left: h.left,
+                              top: h.top,
+                              width: h.size,
+                              height: h.size,
+                              "--dur": h.dur,
+                              "--del": h.del,
+                            } as CSSProperties
+                          }
+                        />
+                      ))}
+                    </div>
+                  ) : null}
                   <div className="about-head-group">
-                    <span className="section-eyebrow">01.5 · My Favorite Person</span>
+                    <span className="section-eyebrow">01 · My Favorite Person</span>
                     <h2 id="fav-heading" className="section-title">
                       {fav.name}
                     </h2>

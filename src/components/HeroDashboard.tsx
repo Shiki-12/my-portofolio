@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { PORTFOLIO_DATA, type DashboardCard } from "@/data/portfolio";
 
 interface HeroDashboardProps {
-  repoCount: number | null;
+  repoCount: number;
   onQuickSearch: (query: string) => void;
   onAboutLinkClick: () => void;
   onOpenModal: (title: string, content: ReactNode) => void;
@@ -49,6 +49,9 @@ export default function HeroDashboard({
   onShowToast,
   onPlayChime,
 }: HeroDashboardProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const heroOuterRef = useRef<HTMLDivElement | null>(null);
+  const [inView, setInView] = useState(true);
   const [slideIdx, setSlideIdx] = useState(0);
   const [isSwitching, setIsSwitching] = useState(false);
   const [bursts, setBursts] = useState<BurstParticle[]>([]);
@@ -59,13 +62,94 @@ export default function HeroDashboard({
 
   const activeSlide = PORTFOLIO_DATA.heroSlides[slideIdx] || PORTFOLIO_DATA.heroSlides[0];
 
+  // Pause hero ambient loops when scrolled out of viewport
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || !("IntersectionObserver" in window)) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => setInView(entry.isIntersecting));
+      },
+      { rootMargin: "120px 0px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  // Desktop-only smooth cursor parallax for Miku and hearts (transform-only via CSS vars)
+  useEffect(() => {
+    const outer = heroOuterRef.current;
+    if (!outer) return;
+
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wideEnough = window.innerWidth > 960;
+
+    if (!canHover || reducedMotion || !wideEnough || !inView) {
+      outer.style.setProperty("--hx", "0");
+      outer.style.setProperty("--hy", "0");
+      return;
+    }
+
+    let targetX = 0;
+    let targetY = 0;
+    let curX = 0;
+    let curY = 0;
+    let rafId = 0;
+    let active = true;
+
+    const tick = () => {
+      if (!active) return;
+      curX += (targetX - curX) * 0.1;
+      curY += (targetY - curY) * 0.1;
+      outer.style.setProperty("--hx", curX.toFixed(4));
+      outer.style.setProperty("--hy", curY.toFixed(4));
+      if (Math.abs(targetX - curX) > 0.002 || Math.abs(targetY - curY) > 0.002) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const startLoop = () => {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const rect = outer.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      targetX = Math.max(-1, Math.min(1, nx));
+      targetY = Math.max(-1, Math.min(1, ny));
+      startLoop();
+    };
+
+    const onPointerLeave = () => {
+      targetX = 0;
+      targetY = 0;
+      startLoop();
+    };
+
+    outer.addEventListener("pointermove", onPointerMove, { passive: true });
+    outer.addEventListener("pointerleave", onPointerLeave, { passive: true });
+
+    return () => {
+      active = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      outer.removeEventListener("pointermove", onPointerMove);
+      outer.removeEventListener("pointerleave", onPointerLeave);
+    };
+  }, [inView]);
+
   const handleSelectSlide = (index: number) => {
     if (index === slideIdx) return;
     setIsSwitching(true);
     setTimeout(() => {
       setSlideIdx(index);
       setIsSwitching(false);
-    }, 150);
+    }, 240);
   };
 
   const spawnHeroBurst = () => {
@@ -200,8 +284,13 @@ export default function HeroDashboard({
   };
 
   return (
-    <section id="home" className="section-home" aria-label="Home Dashboard">
-      <div className="hero-outer">
+    <section
+      id="home"
+      ref={sectionRef}
+      className={`section-home${inView ? " is-inview" : " is-offscreen"}`}
+      aria-label="Home Dashboard"
+    >
+      <div className="hero-outer" ref={heroOuterRef}>
         <div className="hero-card">
           <div className="hero-wave" aria-hidden="true" />
           <div className="hero-sparkles" aria-hidden="true">
@@ -237,17 +326,30 @@ export default function HeroDashboard({
               id="hero-text-block"
               className={`hero-text-block${isSwitching ? " is-switching" : ""}`}
             >
-              <p id="hero-role" className="hero-role">
+              <p id="hero-role" className="hero-role hero-stagger-item hero-stagger-1">
                 {activeSlide.role}
               </p>
-              <h1 id="hero-title" className="hero-title">
-                {activeSlide.title}
+              <h1
+                id="hero-title"
+                className="hero-title hero-stagger-item hero-stagger-2"
+                aria-label={activeSlide.title}
+              >
+                {Array.from(activeSlide.title).map((ch, idx) => (
+                  <span
+                    key={`${slideIdx}-${idx}`}
+                    aria-hidden="true"
+                    className={`hero-title-char${ch === " " ? " is-space" : ""}`}
+                    style={{ "--ci": idx } as CSSProperties}
+                  >
+                    {ch === " " ? "\u00A0" : ch}
+                  </span>
+                ))}
               </h1>
-              <p id="hero-desc" className="hero-desc">
+              <p id="hero-desc" className="hero-desc hero-stagger-item hero-stagger-3">
                 {activeSlide.desc}
               </p>
 
-              <div className="hero-cta-row">
+              <div className="hero-cta-row hero-stagger-item hero-stagger-4">
                 <a
                   id="hero-cta-btn"
                   href={activeSlide.ctaTarget}
@@ -298,18 +400,22 @@ export default function HeroDashboard({
         </div>
 
         <div className="hero-miku-desktop">
-          <img
-            src="/assets/img/icons/heart-pink.png"
-            alt=""
-            aria-hidden="true"
-            className="hero-heart hero-heart-1"
-          />
-          <img
-            src="/assets/img/icons/heart-pink.png"
-            alt=""
-            aria-hidden="true"
-            className="hero-heart hero-heart-2"
-          />
+          <div className="hero-parallax-layer hero-parallax-heart-1" aria-hidden="true">
+            <img
+              src="/assets/img/icons/heart-pink.png"
+              alt=""
+              aria-hidden="true"
+              className="hero-heart hero-heart-1"
+            />
+          </div>
+          <div className="hero-parallax-layer hero-parallax-heart-2" aria-hidden="true">
+            <img
+              src="/assets/img/icons/heart-pink.png"
+              alt=""
+              aria-hidden="true"
+              className="hero-heart hero-heart-2"
+            />
+          </div>
           <div id="hero-burst-layer" className="hero-burst-layer" aria-hidden="true">
             {bursts.map((p) => (
               <img
@@ -329,21 +435,23 @@ export default function HeroDashboard({
               />
             ))}
           </div>
-          <button
-            type="button"
-            id="hero-miku-trigger"
-            className="hero-miku-trigger"
-            aria-label="Click Hatsune Miku for hearts and music notes"
-            onClick={spawnHeroBurst}
-          >
-            <img
-              id="hero-miku-img"
-              src={PORTFOLIO_DATA.images.hero.src}
-              alt={PORTFOLIO_DATA.images.hero.alt}
-              className="hero-miku-img"
-              fetchPriority="high"
-            />
-          </button>
+          <div className="hero-parallax-layer hero-parallax-miku">
+            <button
+              type="button"
+              id="hero-miku-trigger"
+              className="hero-miku-trigger"
+              aria-label="Click Hatsune Miku for hearts and music notes"
+              onClick={spawnHeroBurst}
+            >
+              <img
+                id="hero-miku-img"
+                src={PORTFOLIO_DATA.images.hero.src}
+                alt={PORTFOLIO_DATA.images.hero.alt}
+                className="hero-miku-img"
+                fetchPriority="high"
+              />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -439,7 +547,7 @@ export default function HeroDashboard({
             </div>
             <div className="info-text">
               <h3>
-                <span id="repo-count-badge">{repoCount !== null ? repoCount : "--"}</span> Public Repos
+                <span id="repo-count-badge">{repoCount}</span> Public Repos
               </h3>
               <p>All of my projects from GitHub @Shiki-12.</p>
             </div>

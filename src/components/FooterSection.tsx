@@ -26,6 +26,9 @@ export default function FooterSection() {
           <p id="footer-copyright" className="footer-copy">
             {PORTFOLIO_DATA.footer.copyright}
           </p>
+          <p id="footer-artist-credit" className="footer-artist">
+            {PORTFOLIO_DATA.footer.artistCredit}
+          </p>
         </div>
 
         <button

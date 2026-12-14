@@ -65,6 +65,8 @@ export interface RepoItem {
   html_url: string;
   homepage?: string | null;
   fork: boolean;
+  techTags?: string[];
+  screenshot?: string;
 }
 
 export interface JourneyItem {
@@ -88,12 +90,12 @@ export const PORTFOLIO_DATA = {
     githubUrl: "https://github.com/Shiki-12",
     websites: [
       {
-        label: "steam profile",
+        label: "Steam",
         url: "https://steamcommunity.com/id/Kurisu-21/",
         icon: "/assets/img/icons/icon-steam.svg",
       },
       {
-        label: "my instagram",
+        label: "Instagram",
         url: "https://www.instagram.com/tar_ajasih/",
         icon: "/assets/img/icons/icon-instagram.svg",
       },
@@ -368,12 +370,12 @@ export const PORTFOLIO_DATA = {
   ],
 
   fallbackProjects: [
-    { name: "my-portofolio", description: "portofolio with hatsune miku ui", language: "JavaScript", stargazers_count: 1, updated_at: "2026-12-13T11:38:08Z", html_url: "https://github.com/Shiki-12/my-portofolio", homepage: "https://fatargz.my.id", fork: false },
-    { name: "e-learning.jc", description: "", language: "TypeScript", stargazers_count: 3, updated_at: "2026-11-14T12:55:20Z", html_url: "https://github.com/japanese-club25/e-learning.jc", homepage: "https://e-learning-jc.vercel.app", fork: false },
-    { name: "gameku-21", description: "project game", language: "JavaScript", stargazers_count: 0, updated_at: "2026-05-17T02:08:34Z", html_url: "https://github.com/Shiki-12/gameku-21", homepage: "https://gameku-21.vercel.app", fork: false },
-    { name: "Persona3-portofolio", description: "persona3 portofolio for me hehe", language: "JavaScript", stargazers_count: 1, updated_at: "2026-04-20T10:02:20Z", html_url: "https://github.com/Shiki-12/Persona3-portofolio", homepage: "https://persona3-portofolio.vercel.app", fork: false },
-    { name: "Neko-Image", description: "Cat-girls anime image display Website", language: "TypeScript", stargazers_count: 1, updated_at: "2026-03-04T01:36:59Z", html_url: "https://github.com/Shiki-12/Neko-Image", homepage: "https://neko-image.vercel.app", fork: false },
-    { name: "Project-Hotaru", description: "PROJECT PHP", language: "CSS", stargazers_count: 1, updated_at: "2026-02-01T13:43:01Z", html_url: "https://github.com/Shiki-12/Project-Hotaru", homepage: "https://drive.google.com/drive/folders/1BzwXGF3sNsFRvOaJbXR4eSg2Odsu0dyG?usp=sharing", fork: false },
+    { name: "my-portofolio", description: "portofolio with hatsune miku ui", language: "JavaScript", stargazers_count: 1, updated_at: "2026-12-13T11:38:08Z", html_url: "https://github.com/Shiki-12/my-portofolio", homepage: "https://fatargz.my.id", fork: false, techTags: ["Next.js", "TypeScript", "CSS", "Service Worker"], screenshot: "/assets/img/projects/my-portofolio.webp" },
+    { name: "e-learning.jc", description: "", language: "TypeScript", stargazers_count: 3, updated_at: "2026-11-14T12:55:20Z", html_url: "https://github.com/japanese-club25/e-learning.jc", homepage: "https://e-learning-jc.vercel.app", fork: false, techTags: ["Next.js", "TypeScript", "Prisma", "Tailwind CSS"], screenshot: "/assets/img/projects/e-learning.jc.webp" },
+    { name: "gameku-21", description: "project game", language: "JavaScript", stargazers_count: 0, updated_at: "2026-05-17T02:08:34Z", html_url: "https://github.com/Shiki-12/gameku-21", homepage: "https://gameku-21.vercel.app", fork: false, techTags: ["JavaScript", "HTML5 Canvas", "RPG Maker"], screenshot: "/assets/img/projects/gameku-21.webp" },
+    { name: "Persona3-portofolio", description: "persona3 portofolio for me hehe", language: "JavaScript", stargazers_count: 1, updated_at: "2026-04-20T10:02:20Z", html_url: "https://github.com/Shiki-12/Persona3-portofolio", homepage: "https://persona3-portofolio.vercel.app", fork: false, techTags: ["React", "Vite", "Framer Motion"], screenshot: "/assets/img/projects/Persona3-portofolio.webp" },
+    { name: "Neko-Image", description: "Cat-girls anime image display Website", language: "TypeScript", stargazers_count: 1, updated_at: "2026-03-04T01:36:59Z", html_url: "https://github.com/Shiki-12/Neko-Image", homepage: "https://neko-image.vercel.app", fork: false, techTags: ["Next.js", "TypeScript", "Tailwind CSS"], screenshot: "/assets/img/projects/Neko-Image.webp" },
+    { name: "Project-Hotaru", description: "PROJECT PHP", language: "CSS", stargazers_count: 1, updated_at: "2026-02-01T13:43:01Z", html_url: "https://github.com/Shiki-12/Project-Hotaru", homepage: "https://drive.google.com/drive/folders/1BzwXGF3sNsFRvOaJbXR4eSg2Odsu0dyG?usp=sharing", fork: false, techTags: ["PHP", "MySQL", "Bootstrap 5", "JavaScript"] },
     { name: "sijapanese", description: "fork https://github.com/quixioteilings/Platform-Pembelajaran-Bahasa-Jepang-Berbasis-Aplikasi-Web", language: "JavaScript", stargazers_count: 0, updated_at: "2026-11-30T04:22:15Z", html_url: "https://github.com/Shiki-12/sijapanese", fork: false },
     { name: "hungry-dungeon", description: "game project", language: "GDScript", stargazers_count: 0, updated_at: "2026-11-29T12:45:37Z", html_url: "https://github.com/Shiki-12/hungry-dungeon", fork: false },
     { name: "exercise_dart", description: "dart test", language: "Dart", stargazers_count: 0, updated_at: "2026-11-18T08:45:53Z", html_url: "https://github.com/Shiki-12/exercise_dart", fork: false },
@@ -438,5 +440,6 @@ export const PORTFOLIO_DATA = {
     logoJp: "初音ミク",
     logoSub: "HATSUNE MIKU · VOCALOID 01",
     copyright: "Fatar Gaza · Hatsune Miku Theme Portfolio",
+    artistCredit: "Avatar art by yosk6000 · Other Miku art credits pending confirmation",
   },
 };
