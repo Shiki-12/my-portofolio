@@ -1,23 +1,12 @@
-# Reference & local source design files (not deployed)
-refrence/
+# Next.js build & dependencies
+.next/
+out/
+node_modules/
+next-env.d.ts
 
-# Unused uncompressed / original source backups kept locally
-assets/img/about.jpg
-assets/img/about.png
-assets/img/background.png
-assets/img/contact.png
-assets/img/favorite.png
-assets/img/icon-on-student.png
-assets/img/loading.png
-assets/img/miku_banner.png
-assets/img/miku_card.png
-assets/img/miku_card2.png
-assets/img/miku_card_tinted.png
-assets/img/section/Hatsune Miku logo.jfif
-assets/img/icons/feature-singer.png
-assets/img/icons/icon-close-white.png
-assets/img/icons/icon-plus.png
-assets/img/icons/icon-user.png
+# Untracked local backups, reference PSDs & raw unoptimized media kept locally
+assets/
+refrence/
 
 # OS & Editor files
 .DS_Store
@@ -26,9 +15,8 @@ desktop.ini
 .vscode/
 .idea/
 
-# Environment, build & logs
+# Environment, deploy & logs
 .env
 .env.*
 .vercel/
-node_modules/
 *.log

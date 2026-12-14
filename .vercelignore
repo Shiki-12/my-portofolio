@@ -1,19 +1,6 @@
+assets/
 refrence/
-assets/img/about.jpg
-assets/img/about.png
-assets/img/background.png
-assets/img/contact.png
-assets/img/favorite.png
-assets/img/icon-on-student.png
-assets/img/loading.png
-assets/img/miku_banner.png
-assets/img/miku_card.png
-assets/img/miku_card2.png
-assets/img/miku_card_tinted.png
-assets/img/section/Hatsune Miku logo.jfif
-assets/img/icons/feature-singer.png
-assets/img/icons/icon-close-white.png
-assets/img/icons/icon-plus.png
-assets/img/icons/icon-user.png
+.next/
 .git/
+node_modules/
 README.md

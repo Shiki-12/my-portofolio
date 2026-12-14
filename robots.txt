@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://fatargz.my.id/sitemap.xml
