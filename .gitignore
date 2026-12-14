@@ -5,8 +5,9 @@ node_modules/
 next-env.d.ts
 
 # Untracked local backups, reference PSDs & raw unoptimized media kept locally
-assets/
-refrence/
+/assets/
+/refrence/
+!public/assets/
 
 # OS & Editor files
 .DS_Store
