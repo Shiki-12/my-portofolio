@@ -1,6 +1,6 @@
-assets/
-refrence/
-.next/
+/assets/
+/refrence/
+!public/assets/
 .git/
 node_modules/
 README.md
