@@ -24,9 +24,31 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://fatargz.my.id"),
   title: "Fatar Gaza — Frontend Developer & DevOps",
   description:
-    "Fatar Gaza (Shiki-12) — Frontend Developer & DevOps student portfolio themed around Hatsune Miku.",
+    "Fatar Gaza (Shiki-12) — Frontend Developer & DevOps student portfolio featuring Next.js projects, skills, and Hatsune Miku UI.",
+  keywords: [
+    "Fatar Gaza",
+    "fatargz",
+    "Shiki-12",
+    "Frontend Developer",
+    "DevOps",
+    "Next.js Portfolio",
+    "SMKN 1 Cibinong",
+  ],
+  authors: [{ name: "Fatar Gaza", url: "https://fatargz.my.id" }],
+  creator: "Fatar Gaza",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   alternates: {
-    canonical: "/",
+    canonical: "https://fatargz.my.id",
   },
   icons: {
     icon: [
@@ -60,7 +82,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    url: "https://fatargz.my.id/",
+    url: "https://fatargz.my.id",
     siteName: "Fatar Gaza Portfolio",
     title: "Fatar Gaza — Frontend Developer & DevOps",
     description: "Wanting to be a skilled programmer, but reluctant to code.",

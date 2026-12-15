@@ -800,6 +800,10 @@ body.is-loading .site-footer {
   transition-delay: calc(0.08s + var(--ci, 0) * 32ms);
 }
 
+.hero-title-char.is-space {
+  white-space: pre;
+}
+
 body.is-loading .hero-title-char {
   opacity: 0;
   transform: translate3d(0, 14px, 0);

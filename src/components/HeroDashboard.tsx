@@ -341,7 +341,7 @@ export default function HeroDashboard({
                     className={`hero-title-char${ch === " " ? " is-space" : ""}`}
                     style={{ "--ci": idx } as CSSProperties}
                   >
-                    {ch === " " ? "\u00A0" : ch}
+                    {ch === " " ? " " : ch}
                   </span>
                 ))}
               </h1>
