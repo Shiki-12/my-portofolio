@@ -5,6 +5,7 @@ import { PORTFOLIO_DATA, type DashboardCard } from "@/data/portfolio";
 
 interface HeroDashboardProps {
   repoCount: number;
+  liveBio?: string;
   onQuickSearch: (query: string) => void;
   onAboutLinkClick: () => void;
   onOpenModal: (title: string, content: ReactNode) => void;
@@ -43,6 +44,7 @@ const SPARKLES = [
 
 export default function HeroDashboard({
   repoCount,
+  liveBio,
   onQuickSearch,
   onAboutLinkClick,
   onOpenModal,
@@ -346,7 +348,7 @@ export default function HeroDashboard({
                 ))}
               </h1>
               <p id="hero-desc" className="hero-desc hero-stagger-item hero-stagger-3">
-                {activeSlide.desc}
+                {slideIdx === 0 && liveBio ? liveBio : activeSlide.desc}
               </p>
 
               <div className="hero-cta-row hero-stagger-item hero-stagger-4">

@@ -3,6 +3,13 @@
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 
 export default function FooterSection() {
+  const footerData = PORTFOLIO_DATA.footer as {
+    logoJp: string;
+    logoSub: string;
+    copyright: string;
+    artistCredit?: string;
+  };
+
   return (
     <footer className="site-footer">
       <div className="footer-inner">
@@ -14,21 +21,23 @@ export default function FooterSection() {
           />
           <div className="footer-miku-text">
             <span id="footer-logo-jp" className="footer-miku-kanji">
-              {PORTFOLIO_DATA.footer.logoJp}
+              {footerData.logoJp}
             </span>
             <span id="footer-logo-sub" className="footer-miku-sub">
-              {PORTFOLIO_DATA.footer.logoSub}
+              {footerData.logoSub}
             </span>
           </div>
         </div>
 
         <div className="footer-credits">
           <p id="footer-copyright" className="footer-copy">
-            {PORTFOLIO_DATA.footer.copyright}
+            {footerData.copyright}
           </p>
-          <p id="footer-artist-credit" className="footer-artist">
-            {PORTFOLIO_DATA.footer.artistCredit}
-          </p>
+          {footerData.artistCredit ? (
+            <p id="footer-artist-credit" className="footer-artist">
+              {footerData.artistCredit}
+            </p>
+          ) : null}
         </div>
 
         <button

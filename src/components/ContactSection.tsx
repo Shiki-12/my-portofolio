@@ -5,6 +5,7 @@ import { PORTFOLIO_DATA } from "@/data/portfolio";
 
 interface ContactSectionProps {
   onShowToast: (msg: string) => void;
+  onRefreshGithub: () => Promise<void>;
 }
 
 interface HeartParticle {
@@ -15,10 +16,13 @@ interface HeartParticle {
   rot: string;
 }
 
-export default function ContactSection({ onShowToast }: ContactSectionProps) {
+export default function ContactSection({ onShowToast, onRefreshGithub }: ContactSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
   const [hearts, setHearts] = useState<HeartParticle[]>([]);
+  const [isRefreshingGithub, setIsRefreshingGithub] = useState(false);
+  const stickerTapsRef = useRef(0);
+  const tapResetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -33,8 +37,38 @@ export default function ContactSection({ onShowToast }: ContactSectionProps) {
       { rootMargin: "100px 0px" }
     );
     obs.observe(el);
-    return () => obs.disconnect();
+    return () => {
+      obs.disconnect();
+      if (tapResetTimerRef.current) clearTimeout(tapResetTimerRef.current);
+    };
   }, []);
+
+  const handleStickerClick = async () => {
+    if (isRefreshingGithub) return;
+
+    stickerTapsRef.current += 1;
+    if (tapResetTimerRef.current) clearTimeout(tapResetTimerRef.current);
+
+    if (stickerTapsRef.current >= 5) {
+      stickerTapsRef.current = 0;
+      setIsRefreshingGithub(true);
+      try {
+        await onRefreshGithub();
+      } finally {
+        setIsRefreshingGithub(false);
+      }
+      return;
+    }
+
+    const remaining = 5 - stickerTapsRef.current;
+    if (remaining <= 2) {
+      onShowToast(`Hello! Tap ${remaining} more ${remaining === 1 ? "time" : "times"} to sync GitHub`);
+    }
+
+    tapResetTimerRef.current = setTimeout(() => {
+      stickerTapsRef.current = 0;
+    }, 4000);
+  };
 
   const linkItems = [
     {
@@ -93,14 +127,24 @@ export default function ContactSection({ onShowToast }: ContactSectionProps) {
       className={`portfolio-section section-contact${inView ? " is-inview" : " is-offscreen"}`}
     >
       <div className="contact-card has-sticker">
-        <img
-          id="sticker-contact"
-          src={PORTFOLIO_DATA.images.sectionStickers.contact.src}
-          alt=""
-          aria-hidden="true"
-          className="section-sticker sticker-contact"
-          loading="lazy"
-        />
+        <button
+          id="sticker-contact-btn"
+          type="button"
+          className={`section-sticker sticker-contact sticker-contact-btn${
+            isRefreshingGithub ? " is-syncing" : ""
+          }`}
+          aria-label="Hello sticker (press 5 times to refresh GitHub data)"
+          title="Hello! (×5 to sync GitHub)"
+          onClick={handleStickerClick}
+        >
+          <img
+            id="sticker-contact"
+            src={PORTFOLIO_DATA.images.sectionStickers.contact.src}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+          />
+        </button>
         <div className="contact-visual">
           <div id="contact-image-slot" className="contact-image-slot">
             <img

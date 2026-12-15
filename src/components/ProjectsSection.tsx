@@ -1,34 +1,15 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { PORTFOLIO_DATA, type RepoItem } from "@/data/portfolio";
 
-const CACHE_KEY = "miku_porto_gh_repos_v6";
-const CACHE_TTL_MS = 60 * 60 * 1000;
 const PAGE_SIZE = 6;
 
 interface ProjectsSectionProps {
+  repos: RepoItem[];
+  featuredRepoNames: string[];
   searchQuery: string;
   onSearchChange: (q: string) => void;
-  onRepoCountChange: (count: number) => void;
-}
-
-export function mergeWithPinnedRepos(rawRepos: RepoItem[]): RepoItem[] {
-  const clean = rawRepos.filter((r) => !r.fork).map((r) => ({ ...r }));
-  const byName = new Map(clean.map((r) => [r.name, r]));
-  PORTFOLIO_DATA.fallbackProjects.forEach((fb) => {
-    const existing = byName.get(fb.name);
-    if (!existing) {
-      if (PORTFOLIO_DATA.featuredRepoNames.includes(fb.name)) {
-        clean.push({ ...fb });
-      }
-      return;
-    }
-    if (!existing.homepage && fb.homepage) existing.homepage = fb.homepage;
-    if (!existing.techTags && fb.techTags) existing.techTags = fb.techTags;
-    if (!existing.screenshot && fb.screenshot) existing.screenshot = fb.screenshot;
-  });
-  return clean;
 }
 
 function formatUpdatedDate(iso: string): string {
@@ -39,13 +20,11 @@ function formatUpdatedDate(iso: string): string {
 }
 
 export default function ProjectsSection({
+  repos: allRepos,
+  featuredRepoNames,
   searchQuery,
   onSearchChange,
-  onRepoCountChange,
 }: ProjectsSectionProps) {
-  const [allRepos, setAllRepos] = useState<RepoItem[]>(() =>
-    mergeWithPinnedRepos(PORTFOLIO_DATA.fallbackProjects)
-  );
   const [langFilter, setLangFilter] = useState("ALL");
   const [sortBy, setSortBy] = useState<"updated" | "stars">("updated");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -53,70 +32,6 @@ export default function ProjectsSection({
   const cardRefs = useRef<Map<string, HTMLElement>>(new Map());
   const prevRectsRef = useRef<Map<string, { left: number; top: number }>>(new Map());
   const prevFilterSigRef = useRef<string>("");
-
-  useEffect(() => {
-    let active = true;
-    const initialCount = mergeWithPinnedRepos(PORTFOLIO_DATA.fallbackProjects).length;
-    onRepoCountChange(initialCount);
-
-    async function load() {
-      const username = PORTFOLIO_DATA.profile.githubUsername;
-      const apiUrl = `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated`;
-
-      try {
-        const rawCache = localStorage.getItem(CACHE_KEY);
-        if (rawCache) {
-          const parsed = JSON.parse(rawCache) as { timestamp?: number; repos?: RepoItem[] };
-          if (
-            parsed &&
-            Array.isArray(parsed.repos) &&
-            typeof parsed.timestamp === "number" &&
-            Date.now() - parsed.timestamp < CACHE_TTL_MS
-          ) {
-            const merged = mergeWithPinnedRepos(parsed.repos);
-            if (active) {
-              setAllRepos(merged);
-              onRepoCountChange(merged.length);
-            }
-            return;
-          }
-        }
-      } catch {
-        // Ignore storage read errors
-      }
-
-      try {
-        const response = await fetch(apiUrl, {
-          headers: { Accept: "application/vnd.github+json" },
-        });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const json = (await response.json()) as RepoItem[];
-        if (!Array.isArray(json)) throw new Error("Unexpected response");
-
-        const merged = mergeWithPinnedRepos(json);
-        try {
-          localStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), repos: merged }));
-        } catch {
-          // Ignore quota errors
-        }
-        if (active) {
-          setAllRepos(merged);
-          onRepoCountChange(merged.length);
-        }
-      } catch {
-        const fallback = mergeWithPinnedRepos(PORTFOLIO_DATA.fallbackProjects);
-        if (active) {
-          setAllRepos(fallback);
-          onRepoCountChange(fallback.length);
-        }
-      }
-    }
-
-    load();
-    return () => {
-      active = false;
-    };
-  }, [onRepoCountChange]);
 
   const languages = useMemo(() => {
     const set = new Set<string>();
@@ -128,7 +43,7 @@ export default function ProjectsSection({
 
   const filteredRepos = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    const featuredNames = PORTFOLIO_DATA.featuredRepoNames;
+    const featuredNames = featuredRepoNames;
 
     const list = allRepos.filter((repo) => {
       if (repo.fork) return false;
@@ -157,7 +72,7 @@ export default function ProjectsSection({
     });
 
     return list;
-  }, [allRepos, langFilter, searchQuery, sortBy]);
+  }, [allRepos, featuredRepoNames, langFilter, searchQuery, sortBy]);
 
   const visibleSlice = filteredRepos.slice(0, visibleCount);
   const filterSignature = `${searchQuery}|${langFilter}|${sortBy}|${visibleCount}`;
@@ -233,7 +148,7 @@ export default function ProjectsSection({
           <h2 className="section-title">GitHub Projects</h2>
           <p className="section-subtitle">
             Album-style repository showcase from{" "}
-            <strong id="projects-owner-label">@{PORTFOLIO_DATA.profile.githubUsername}</strong>
+            <strong id="projects-owner-label">@Shiki-12</strong>
           </p>
         </div>
         <div className="projects-header-right">
@@ -302,7 +217,7 @@ export default function ProjectsSection({
 
       <div id="projects-grid" className="projects-grid">
         {visibleSlice.map((repo, idx) => {
-          const isFeatured = PORTFOLIO_DATA.featuredRepoNames.includes(repo.name);
+          const isFeatured = featuredRepoNames.includes(repo.name);
           const langLabel = repo.language || "Misc";
           const desc = repo.description || "No repository description provided.";
           const stars = Number.isFinite(repo.stargazers_count) ? repo.stargazers_count : 0;

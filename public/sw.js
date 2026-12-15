@@ -56,6 +56,7 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
   if (url.hostname === "api.github.com") return;
+  if (url.pathname.startsWith("/api/")) return;
   if (url.protocol !== "http:" && url.protocol !== "https:") return;
   if (url.pathname.startsWith("/_next/webpack-hmr")) return;
 

@@ -8,11 +8,16 @@ import HeroDashboard from "./HeroDashboard";
 import RibbonDivider from "./RibbonDivider";
 import AboutSection from "./AboutSection";
 import SkillsSection from "./SkillsSection";
-import ProjectsSection, { mergeWithPinnedRepos } from "./ProjectsSection";
+import ProjectsSection from "./ProjectsSection";
 import JourneySection from "./JourneySection";
 import ContactSection from "./ContactSection";
 import FooterSection from "./FooterSection";
 import NowPlayingPlayer from "./NowPlayingPlayer";
+import {
+  getFallbackGithubState,
+  loadClientGithubData,
+  type ClientGithubState,
+} from "@/lib/github-client";
 
 interface ModalState {
   open: boolean;
@@ -28,9 +33,7 @@ export default function PortfolioApp() {
   const [activeSection, setActiveSection] = useState("home");
   const [aboutSlide, setAboutSlide] = useState(0);
   const [projectSearch, setProjectSearch] = useState("");
-  const [repoCount, setRepoCount] = useState<number>(() =>
-    mergeWithPinnedRepos(PORTFOLIO_DATA.fallbackProjects).length
-  );
+  const [githubState, setGithubState] = useState<ClientGithubState>(() => getFallbackGithubState());
   const [cvUrlAvailable, setCvUrlAvailable] = useState<string | null>(null);
   const scrollIdleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -164,6 +167,31 @@ export default function PortfolioApp() {
     };
   }, []);
 
+  // Crawl/sync GitHub data into client cache on load (uses 1h localStorage cache cleanly)
+  useEffect(() => {
+    let active = true;
+    loadClientGithubData().then((state) => {
+      if (active) setGithubState(state);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleRefreshGithub = useCallback(async () => {
+    showToast("Crawling fresh data from @Shiki-12...");
+    const fresh = await loadClientGithubData({ forceRefresh: true });
+    setGithubState(fresh);
+    if (fresh.source === "github-live") {
+      showToast(`Synced ${fresh.repos.length} repos! Refreshing page...`);
+      setTimeout(() => {
+        window.location.reload();
+      }, 380);
+    } else {
+      showToast("GitHub unreachable right now — using fallback cache.");
+    }
+  }, [showToast]);
+
   // Conditional CV check (only show if cvUrl set & exists)
   useEffect(() => {
     const url = (PORTFOLIO_DATA.profile.cvUrl || "").trim();
@@ -250,7 +278,8 @@ export default function PortfolioApp() {
 
       <main id="main-content" className="page-main" tabIndex={-1}>
         <HeroDashboard
-          repoCount={repoCount}
+          repoCount={githubState.repos.length}
+          liveBio={githubState.bio}
           onQuickSearch={handleQuickSearch}
           onAboutLinkClick={openAboutSlideOne}
           onOpenModal={(title, content) => setModal({ open: true, title, content })}
@@ -267,9 +296,10 @@ export default function PortfolioApp() {
         <RibbonDivider tilt="right" reverse peekSide="right" isScrolling={isScrolling} />
 
         <ProjectsSection
+          repos={githubState.repos}
+          featuredRepoNames={githubState.featuredRepoNames}
           searchQuery={projectSearch}
           onSearchChange={setProjectSearch}
-          onRepoCountChange={setRepoCount}
         />
 
         <RibbonDivider tilt="left" isScrolling={isScrolling} />
@@ -282,7 +312,7 @@ export default function PortfolioApp() {
 
         <RibbonDivider tilt="right" reverse isScrolling={isScrolling} />
 
-        <ContactSection onShowToast={showToast} />
+        <ContactSection onShowToast={showToast} onRefreshGithub={handleRefreshGithub} />
       </main>
 
       <FooterSection />

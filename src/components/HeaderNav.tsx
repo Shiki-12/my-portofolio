@@ -69,13 +69,13 @@ export default function HeaderNav({
             <a
               href="#home"
               className="avatar-btn"
-              title="Fatar Gaza — Avatar art by yosk6000"
+              title="Fatar Gaza"
               aria-label="Fatar Gaza Home"
             >
               <img
                 id="header-avatar"
                 src={PORTFOLIO_DATA.images.avatar.src}
-                alt="Hatsune Miku avatar art by yosk6000"
+                alt="Hatsune Miku "
               />
             </a>
             <a
