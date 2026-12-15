@@ -1,5 +1,5 @@
 export const PORTFOLIO_ASSETS = {
-  cacheVersion: "anim-v1",
+  cacheVersion: "anim-v2",
   loadingMessages: [
     "Tuning voice...",
     "Preparing stage...",
@@ -71,6 +71,7 @@ export const PORTFOLIO_ASSETS = {
     "/assets/img/tech/networking.svg",
     "/assets/img/tech/cybersecurity.svg",
     "/assets/img/projects/my-portofolio.webp",
+    "/assets/img/projects/aegis-pc.webp",
     "/assets/img/projects/e-learning.jc.webp",
     "/assets/img/projects/gameku-21.webp",
     "/assets/img/projects/Persona3-portofolio.webp",

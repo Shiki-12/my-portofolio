@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { PORTFOLIO_DATA, type RepoItem } from "@/data/portfolio";
 
-const CACHE_KEY = "miku_porto_gh_repos_v5";
+const CACHE_KEY = "miku_porto_gh_repos_v6";
 const CACHE_TTL_MS = 60 * 60 * 1000;
 const PAGE_SIZE = 6;
 

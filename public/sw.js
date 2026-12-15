@@ -1,5 +1,5 @@
 /* Versioned Service Worker for Fatar Gaza Next.js Portfolio */
-const CACHE_NAME = "miku-porto-anim-v1";
+const CACHE_NAME = "miku-porto-anim-v2";
 const SHELL_URLS = ["/", "/assets/img/icons/favicon.svg", "/assets/img/icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (event) => {

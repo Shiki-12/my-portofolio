@@ -1,5 +1,6 @@
 /assets/
 /refrence/
+/public/assets/img/projects/aegis-pc.png
 !public/assets/
 .git/
 node_modules/
