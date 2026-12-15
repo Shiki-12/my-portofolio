@@ -1,5 +1,5 @@
 export const PORTFOLIO_ASSETS = {
-  cacheVersion: "anim-v2",
+  cacheVersion: "anim-v3",
   loadingMessages: [
     "Tuning voice...",
     "Preparing stage...",
@@ -30,6 +30,10 @@ export const PORTFOLIO_ASSETS = {
     "/assets/img/section/code-github.png",
     "/assets/img/section/journey.png",
     "/assets/img/section/say-hello.png",
+    "/favicon.ico",
+    "/assets/img/icons/favicon.ico",
+    "/assets/img/icons/favicon-48x48.png",
+    "/assets/img/icons/favicon-192x192.png",
     "/assets/img/icons/favicon.svg",
     "/assets/img/icons/apple-touch-icon.png",
     "/assets/img/icons/miku-logo-jp.png",

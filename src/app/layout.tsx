@@ -31,11 +31,25 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
+        url: "/favicon.ico",
+        sizes: "any",
+      },
+      {
+        url: "/assets/img/icons/favicon-48x48.png",
+        sizes: "48x48",
+        type: "image/png",
+      },
+      {
+        url: "/assets/img/icons/favicon-192x192.png",
+        sizes: "192x192",
+        type: "image/png",
+      },
+      {
         url: "/assets/img/icons/favicon.svg",
         type: "image/svg+xml",
       },
     ],
-    shortcut: ["/assets/img/icons/favicon.svg"],
+    shortcut: ["/assets/img/icons/favicon.ico", "/favicon.ico"],
     apple: [
       {
         url: "/assets/img/icons/apple-touch-icon.png",
