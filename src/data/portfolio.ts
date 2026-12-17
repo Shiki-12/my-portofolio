@@ -59,6 +59,7 @@ export interface SkillGroup {
 export interface RepoItem {
   name: string;
   description: string | null;
+  preferFallbackDescription?: boolean;
   language: string | null;
   stargazers_count: number;
   updated_at: string;
@@ -76,6 +77,181 @@ export interface JourneyItem {
   description: string;
   isPlaceholder: boolean;
 }
+
+export type CertificateGroup = "Red Hat" | "ADINUSA" | "Dicoding" | "Others";
+export type CertificateFilterGroup = "ALL" | CertificateGroup;
+
+export interface CertificateItem {
+  id: string;
+  group: CertificateGroup;
+  title: string;
+  issuer: string;
+  file: string;
+  pages?: string[];
+  fileType: "image";
+  tags: string[];
+  credentialId?: string;
+  credentialUrl?: string;
+  credentialLabel?: string;
+}
+
+export const CERTIFICATE_GROUPS: { id: CertificateGroup; label: string; tagline: string }[] = [
+  { id: "Red Hat", label: "Red Hat", tagline: "Red Hat Academy & Enterprise Linux Credentials" },
+  { id: "ADINUSA", label: "ADINUSA", tagline: "DevOps, Automation & Observability Certificates" },
+  { id: "Dicoding", label: "Dicoding", tagline: "DevOps & Linux System Administration Tracks" },
+  { id: "Others", label: "Others", tagline: "Hackathons, National Competitions & STEM Programs" },
+];
+
+export const CERTIFICATE_ALL_TAGLINE =
+  "Featured highlights across Red Hat, ADINUSA & Dicoding — pick a track to filter";
+
+export const CERTIFICATES: CertificateItem[] = [
+  // Group 1: Red Hat (05)
+  {
+    id: "rh-do188",
+    group: "Red Hat",
+    title: "Red Hat OpenShift Development I: Introduction to Containers with Podman (DO188)",
+    issuer: "Red Hat Academy",
+    file: "/assets/img/certificate/red-hat-openshift-development-i-introduction-to-con.5.png",
+    fileType: "image",
+    credentialUrl: "https://www.credly.com/badges/c75ce706-c65d-4f95-b9dc-cbd373d39627/public_url",
+    credentialLabel: "Verify on Credly",
+    tags: ["OpenShift", "Podman", "Containers"],
+  },
+  {
+    id: "rh-rh124",
+    group: "Red Hat",
+    title: "Red Hat System Administration I (RH124 - RHA) — Ver. 10",
+    issuer: "Red Hat Academy",
+    file: "/assets/img/certificate/red-hat-system-administration-i-rh124-rha-ver-10.png",
+    fileType: "image",
+    credentialUrl: "https://www.credly.com/badges/c51d2033-d5f9-4a4b-9123-30ff193fc025/public_url",
+    credentialLabel: "Verify on Credly",
+    tags: ["RHEL 10", "Linux", "SysAdmin"],
+  },
+  {
+    id: "rh-rh134",
+    group: "Red Hat",
+    title: "Red Hat System Administration II (RH134 - RHA) — Ver. 10",
+    issuer: "Red Hat Academy",
+    file: "/assets/img/certificate/red-hat-system-administration-ii-rh134-rha-ver-10.png",
+    fileType: "image",
+    credentialUrl: "https://www.credly.com/badges/55b975ab-01e7-48be-bc2f-ea8ba47842b9/public_url",
+    credentialLabel: "Verify on Credly",
+    tags: ["RHEL 10", "Linux", "SysAdmin"],
+  },
+  {
+    id: "rh-do180",
+    group: "Red Hat",
+    title: "Red Hat OpenShift Administration I: Operating a Production Cluster (DO180)",
+    issuer: "Red Hat Academy",
+    file: "/assets/img/certificate/red-hat-openshift-administration-i-operating-a-prod.7.png",
+    fileType: "image",
+    credentialUrl: "https://www.credly.com/badges/26651ea5-5b18-49e3-8f20-59d6580f1d30/public_url",
+    credentialLabel: "Verify on Credly",
+    tags: ["OpenShift", "Kubernetes", "Cluster Ops"],
+  },
+  {
+    id: "rh-rh294",
+    group: "Red Hat",
+    title: "Red Hat Enterprise Linux Automation with Ansible (RH294)",
+    issuer: "Red Hat Academy",
+    file: "/assets/img/certificate/red-hat-enterprise-linux-automation-with-ansible-rh.2.png",
+    fileType: "image",
+    credentialUrl: "https://www.credly.com/badges/a9e0f43c-2437-4693-a72e-54d3e6a6248b/public_url",
+    credentialLabel: "Verify on Credly",
+    tags: ["Ansible", "Automation", "RHEL"],
+  },
+
+  // Group 2: ADINUSA (02)
+  {
+    id: "adinusa-ansible",
+    group: "ADINUSA",
+    title: "Automation with Ansible",
+    issuer: "ADINUSA",
+    file: "/assets/img/certificate/certificate_adinusa_automation_ansible.png",
+    fileType: "image",
+    credentialUrl: "https://adinusa.id/course/publisher/show/88577875-11f0-4748-b827-0e2f3eaee070",
+    credentialLabel: "Verify on ADINUSA",
+    tags: ["Ansible", "Automation", "DevOps"],
+  },
+  {
+    id: "adinusa-monitoring",
+    group: "ADINUSA",
+    title: "DevOps Fundamental: Monitoring & Logging",
+    issuer: "ADINUSA",
+    file: "/assets/img/certificate/certificate_adinusa_devops_fundamental_monitoring_logging.png",
+    fileType: "image",
+    credentialUrl: "https://adinusa.id/course/publisher/show/9442f100-66ed-4cb2-b635-97337564ee5b",
+    credentialLabel: "Verify on ADINUSA",
+    tags: ["Monitoring", "Logging", "DevOps"],
+  },
+
+  // Group 3: Dicoding (02) — multi-page WebP slides (no PDF download)
+  {
+    id: "dicoding-devops",
+    group: "Dicoding",
+    title: "Belajar Dasar-Dasar DevOps",
+    issuer: "Dicoding Indonesia",
+    file: "/assets/img/certificate/dicoding-devops-p1.webp",
+    pages: [
+      "/assets/img/certificate/dicoding-devops-p1.webp",
+      "/assets/img/certificate/dicoding-devops-p2.webp",
+    ],
+    fileType: "image",
+    credentialId: "07Z6Q7KYMZQR",
+    credentialUrl: "https://www.dicoding.com/certificates/07Z6Q7KYMZQR",
+    credentialLabel: "Verify on Dicoding",
+    tags: ["DevOps", "CI/CD", "Cloud"],
+  },
+  {
+    id: "dicoding-linux",
+    group: "Dicoding",
+    title: "Menjadi Linux System Administrator",
+    issuer: "Dicoding Indonesia",
+    file: "/assets/img/certificate/dicoding-linux-p1.webp",
+    pages: [
+      "/assets/img/certificate/dicoding-linux-p1.webp",
+      "/assets/img/certificate/dicoding-linux-p2.webp",
+    ],
+    fileType: "image",
+    credentialId: "NVP7WNYDRZR0",
+    credentialUrl: "https://www.dicoding.com/certificates/NVP7WNYDRZR0",
+    credentialLabel: "Verify on Dicoding",
+    tags: ["Linux", "Shell Scripting", "SysAdmin"],
+  },
+
+  // Group 4: Others (03)
+  {
+    id: "others-clevio",
+    group: "Others",
+    title: "Lomba Cipta Game 2026 Nasional — Game Development & AI",
+    issuer: "Clevio Innovator Camp",
+    file: "/assets/img/certificate/clevio_certificate.jpeg",
+    fileType: "image",
+    credentialId: "047/CIC-LCGN/V/2026",
+    tags: ["Game Dev", "AI", "National"],
+  },
+  {
+    id: "others-ja-raise",
+    group: "Others",
+    title: "JA RAISE: Robotics & Artificial Intelligence in STEM Education (30 Hours)",
+    issuer: "JA RAISE",
+    file: "/assets/img/certificate/ja_raise_certificate.jpeg",
+    fileType: "image",
+    credentialId: "050/PJI-JKT/CERT-XII/25",
+    tags: ["Robotics", "AI", "STEM"],
+  },
+  {
+    id: "others-garuda-hacks",
+    group: "Others",
+    title: "Garuda Hacks 7.0 — Certificate of Participation",
+    issuer: "Garuda Hacks",
+    file: "/assets/img/certificate/garuda-hacks-7.webp",
+    fileType: "image",
+    tags: ["Hackathon", "Innovation", "Teamwork"],
+  },
+];
 
 export const PORTFOLIO_DATA = {
   profile: {
@@ -371,8 +547,8 @@ export const PORTFOLIO_DATA = {
 
   fallbackProjects: [
     { name: "my-portofolio", description: "Personal developer portfolio built with Next.js App Router & TypeScript, featuring a custom Hatsune Miku-inspired interactive UI, custom loading screen, integrated music player, and full SEO optimization.", language: "JavaScript", stargazers_count: 1, updated_at: "2026-12-15T11:49:38Z", html_url: "https://github.com/Shiki-12/my-portofolio", homepage: "https://fatargz.my.id", fork: false, techTags: ["Next.js", "TypeScript", "CSS", "Service Worker"], screenshot: "/assets/img/projects/my-portofolio.webp" },
-    { name: "Aegis-pc", description: "AegisPC adalah agen AI otonom ringan untuk pemantauan, optimasi, dan troubleshooting Windows (Rust, Tauri v2, React). Dikembangkan oleh Fatar & Ara untuk GDG on Campus IPB University.", language: "TypeScript", stargazers_count: 1, updated_at: "2026-12-15T09:53:20Z", html_url: "https://github.com/Shiki-12/Aegis-pc", homepage: null, fork: false, techTags: ["Rust", "Tauri v2", "React 19", "TypeScript", "Tailwind CSS"], screenshot: "/assets/img/projects/aegis-pc.webp" },
-    { name: "e-learning.jc", description: "", language: "TypeScript", stargazers_count: 3, updated_at: "2026-10-02T08:53:23Z", html_url: "https://github.com/japanese-club25/e-learning.jc", homepage: "https://e-learning-jc.vercel.app", fork: false, techTags: ["Next.js", "TypeScript", "Prisma", "Tailwind CSS"], screenshot: "/assets/img/projects/e-learning.jc.webp" },
+    { name: "Aegis-pc", description: "Lightweight autonomous AI agent for Windows monitoring, optimization, and troubleshooting, built with Rust, Tauri v2, and React for GDG on Campus IPB University.", preferFallbackDescription: true, language: "TypeScript", stargazers_count: 1, updated_at: "2026-12-15T09:53:20Z", html_url: "https://github.com/Shiki-12/Aegis-pc", homepage: null, fork: false, techTags: ["Rust", "Tauri v2", "React 19", "TypeScript", "Tailwind CSS"], screenshot: "/assets/img/projects/aegis-pc.webp" },
+    { name: "e-learning.jc", description: "Japanese Club interactive e-learning web platform featuring study modules, quizzes, and progress tracking built with Next.js, TypeScript, and Prisma.", preferFallbackDescription: true, language: "TypeScript", stargazers_count: 3, updated_at: "2026-10-02T08:53:23Z", html_url: "https://github.com/japanese-club25/e-learning.jc", homepage: "https://e-learning-jc.vercel.app", fork: false, techTags: ["Next.js", "TypeScript", "Prisma", "Tailwind CSS"], screenshot: "/assets/img/projects/e-learning.jc.webp" },
     { name: "gameku-21", description: "A narrative-driven anti-corruption investigation game built with Vanilla JavaScript, HTML5 Canvas, and a custom RPG Maker MZ map parser—featuring interactive forensic minigames, dynamic lighting, and multiple endings.", language: "JavaScript", stargazers_count: 0, updated_at: "2026-12-13T11:45:27Z", html_url: "https://github.com/Shiki-12/gameku-21", homepage: "https://gameku-21.vercel.app", fork: false, techTags: ["JavaScript", "HTML5 Canvas", "RPG Maker"], screenshot: "/assets/img/projects/gameku-21.webp" },
     { name: "Persona3-portofolio", description: "Step into the Dark Hour—an interactive Persona 3-inspired React & Vite portfolio with full SFX, smooth video transitions, and actual gamepad navigation.", language: "JavaScript", stargazers_count: 1, updated_at: "2026-11-13T11:36:01Z", html_url: "https://github.com/Shiki-12/Persona3-portofolio", homepage: "https://persona3-portofolio.vercel.app", fork: false, techTags: ["React", "Vite", "Framer Motion"], screenshot: "/assets/img/projects/Persona3-portofolio.webp" },
     { name: "Neko-Image", description: "A sleek, lightweight Next.js & TypeScript anime neko image gallery with URL-based pagination and built-in one-click API downloads.", language: "TypeScript", stargazers_count: 1, updated_at: "2026-03-06T07:27:33Z", html_url: "https://github.com/Shiki-12/Neko-Image", homepage: "https://neko-image.vercel.app", fork: false, techTags: ["Next.js", "TypeScript", "Tailwind CSS"], screenshot: "/assets/img/projects/Neko-Image.webp" },
@@ -401,6 +577,8 @@ export const PORTFOLIO_DATA = {
     { name: "library", description: "Project Website PHP library logic. ", language: "CSS", stargazers_count: 1, updated_at: "2026-01-28T17:45:56Z", html_url: "https://github.com/Shiki-12/library", homepage: null, fork: false },
     { name: "flipthecoint", description: "manual flip the coint", language: "HTML", stargazers_count: 0, updated_at: "2026-01-28T15:57:18Z", html_url: "https://github.com/Shiki-12/flipthecoint", homepage: null, fork: false },
   ] as RepoItem[],
+
+  certificates: CERTIFICATES,
 
   journey: [
     {

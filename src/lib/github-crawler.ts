@@ -139,9 +139,11 @@ export function mergeWithFallbackMetadata(
       return {
         ...r,
         description:
-          r.description && !r.description.endsWith("…")
-            ? r.description
-            : fb?.description || r.description,
+          fb?.preferFallbackDescription && fb.description
+            ? fb.description
+            : r.description && !r.description.endsWith("…")
+              ? r.description
+              : fb?.description || r.description,
         homepage: r.homepage || fb?.homepage || null,
         techTags: r.techTags || fb?.techTags,
         screenshot: r.screenshot || fb?.screenshot,

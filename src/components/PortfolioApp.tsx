@@ -9,6 +9,7 @@ import RibbonDivider from "./RibbonDivider";
 import AboutSection from "./AboutSection";
 import SkillsSection from "./SkillsSection";
 import ProjectsSection from "./ProjectsSection";
+import CertificatesSection from "./CertificatesSection";
 import JourneySection from "./JourneySection";
 import ContactSection from "./ContactSection";
 import FooterSection from "./FooterSection";
@@ -127,7 +128,9 @@ export default function PortfolioApp() {
 
   // IntersectionObserver for active nav & reveal animations
   useEffect(() => {
-    const sections = document.querySelectorAll("#home, #about, #skills, #projects, #journey, #contact");
+    const sections = document.querySelectorAll(
+      "#home, #about, #skills, #projects, #certificates, #journey, #contact"
+    );
     const revealEls = document.querySelectorAll(
       ".reveal-slide-left, .reveal-slide-right, .reveal-pop, .peek-chibi, .section-sticker"
     );
@@ -304,13 +307,17 @@ export default function PortfolioApp() {
 
         <RibbonDivider tilt="left" isScrolling={isScrolling} />
 
+        <CertificatesSection />
+
+        <RibbonDivider tilt="right" reverse isScrolling={isScrolling} />
+
         <JourneySection
           timelineRef={timelineRef}
           timelineFillPct={timelineFillPct}
           isScrolling={isScrolling}
         />
 
-        <RibbonDivider tilt="right" reverse isScrolling={isScrolling} />
+        <RibbonDivider tilt="left" isScrolling={isScrolling} />
 
         <ContactSection onShowToast={showToast} onRefreshGithub={handleRefreshGithub} />
       </main>

@@ -1,9 +1,10 @@
 "use client";
 
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { PORTFOLIO_DATA, type RepoItem } from "@/data/portfolio";
 
-const PAGE_SIZE = 6;
+const DESKTOP_PAGE_SIZE = 6;
+const MOBILE_PAGE_SIZE = 4;
 
 interface ProjectsSectionProps {
   repos: RepoItem[];
@@ -27,7 +28,20 @@ export default function ProjectsSection({
 }: ProjectsSectionProps) {
   const [langFilter, setLangFilter] = useState("ALL");
   const [sortBy, setSortBy] = useState<"updated" | "stars">("updated");
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [isMobile, setIsMobile] = useState(false);
+  const [extraCount, setExtraCount] = useState(0);
+
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const mq = window.matchMedia("(max-width: 768px)");
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  const pageSize = isMobile ? MOBILE_PAGE_SIZE : DESKTOP_PAGE_SIZE;
+  const visibleCount = pageSize + extraCount;
 
   const cardRefs = useRef<Map<string, HTMLElement>>(new Map());
   const prevRectsRef = useRef<Map<string, { left: number; top: number }>>(new Map());
@@ -137,7 +151,7 @@ export default function ProjectsSection({
     onSearchChange("");
     setLangFilter("ALL");
     setSortBy("updated");
-    setVisibleCount(PAGE_SIZE);
+    setExtraCount(0);
   };
 
   return (
@@ -177,7 +191,7 @@ export default function ProjectsSection({
             value={searchQuery}
             onChange={(e) => {
               onSearchChange(e.target.value);
-              setVisibleCount(PAGE_SIZE);
+              setExtraCount(0);
             }}
           />
         </label>
@@ -189,7 +203,7 @@ export default function ProjectsSection({
           value={langFilter}
           onChange={(e) => {
             setLangFilter(e.target.value);
-            setVisibleCount(PAGE_SIZE);
+            setExtraCount(0);
           }}
         >
           <option value="ALL">All Languages</option>
@@ -207,7 +221,7 @@ export default function ProjectsSection({
           value={sortBy}
           onChange={(e) => {
             setSortBy(e.target.value as "updated" | "stars");
-            setVisibleCount(PAGE_SIZE);
+            setExtraCount(0);
           }}
         >
           <option value="updated">Sort: Recently Updated</option>
@@ -337,9 +351,9 @@ export default function ProjectsSection({
           type="button"
           className="btn-outline-pill"
           hidden={filteredRepos.length <= visibleCount}
-          onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+          onClick={() => setExtraCount((c) => c + pageSize)}
         >
-          Load more
+          View more
         </button>
       </div>
     </section>

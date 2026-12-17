@@ -1,5 +1,5 @@
 /* Versioned Service Worker for Fatar Gaza Next.js Portfolio */
-const CACHE_NAME = "miku-porto-anim-v3";
+const CACHE_NAME = "miku-porto-anim-v9";
 const SHELL_URLS = [
   "/",
   "/favicon.ico",
@@ -57,6 +57,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.hostname === "api.github.com") return;
   if (url.pathname.startsWith("/api/")) return;
+  if (url.pathname === "/demo_view.png") return;
   if (url.protocol !== "http:" && url.protocol !== "https:") return;
   if (url.pathname.startsWith("/_next/webpack-hmr")) return;
 

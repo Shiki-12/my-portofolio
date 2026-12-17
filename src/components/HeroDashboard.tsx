@@ -393,7 +393,8 @@ export default function HeroDashboard({
               <img
                 id="hero-miku-img-mobile"
                 src={PORTFOLIO_DATA.images.hero.src}
-                alt={PORTFOLIO_DATA.images.hero.alt}
+                alt=""
+                aria-hidden="true"
                 className="hero-miku-img"
                 fetchPriority="high"
               />

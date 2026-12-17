@@ -15,8 +15,9 @@ const NAV_ITEMS = [
   { id: "about", track: "01", label: "About" },
   { id: "skills", track: "02", label: "Skills" },
   { id: "projects", track: "03", label: "Projects" },
-  { id: "journey", track: "04", label: "Journey" },
-  { id: "contact", track: "05", label: "Contact" },
+  { id: "certificates", track: "04", label: "Certificates" },
+  { id: "journey", track: "05", label: "Journey" },
+  { id: "contact", track: "06", label: "Contact" },
 ];
 
 export default function HeaderNav({

@@ -156,7 +156,7 @@ export default function ContactSection({ onShowToast, onRefreshGithub }: Contact
         </div>
 
         <div className="contact-content">
-          <span className="section-eyebrow">05 · Say Hello</span>
+          <span className="section-eyebrow">06 · Say Hello</span>
           <h2 className="section-title">Let&apos;s Connect!</h2>
           <p className="section-subtitle">
             Want to collaborate on a frontend project, DevOps setup, or chat about 2D aesthetics? Copy my email or reach out via my links below.

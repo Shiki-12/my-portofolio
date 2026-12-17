@@ -62,7 +62,7 @@ export default function JourneySection({
     >
       <div className="section-header-with-sticker reveal-pop">
         <div className="section-header-center">
-          <span className="section-eyebrow">04 · Timeline</span>
+          <span className="section-eyebrow">05 · Timeline</span>
           <h2 className="section-title">My Journey</h2>
           <p className="section-subtitle">Tracking milestones as you scroll down the timeline.</p>
         </div>

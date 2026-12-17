@@ -13,8 +13,9 @@ const TRACKS: TrackInfo[] = [
   { id: "about", track: "01", title: "About Me" },
   { id: "skills", track: "02", title: "Skills & Stack" },
   { id: "projects", track: "03", title: "GitHub Projects" },
-  { id: "journey", track: "04", title: "My Journey" },
-  { id: "contact", track: "05", title: "Contact" },
+  { id: "certificates", track: "04", title: "My Certificates" },
+  { id: "journey", track: "05", title: "My Journey" },
+  { id: "contact", track: "06", title: "Contact" },
 ];
 
 interface NowPlayingPlayerProps {
