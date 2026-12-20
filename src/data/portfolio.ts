@@ -421,10 +421,9 @@ export const PORTFOLIO_DATA = {
     },
     {
       badge: "Tagline",
-      title: "I love white",
+      title: "I love arch",
       role: "Student, XII SIJA 2",
-      desc: "i love white and you can translate that to italia",
-      ctaLabel: "About Me",
+      desc: "doing linux stuff, building web apps, and crafting anime-inspired interfaces",
       ctaTarget: "#about",
     },
   ] as HeroSlide[],
