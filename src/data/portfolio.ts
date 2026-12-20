@@ -424,6 +424,7 @@ export const PORTFOLIO_DATA = {
       title: "I love arch",
       role: "Student, XII SIJA 2",
       desc: "doing linux stuff, building web apps, and crafting anime-inspired interfaces",
+      ctaLabel: "About me",
       ctaTarget: "#about",
     },
   ] as HeroSlide[],
@@ -452,7 +453,7 @@ export const PORTFOLIO_DATA = {
   },
 
   favoritePerson: {
-    enabled: true,
+    enabled: false,
     name: "My Favorite Person",
     subtitle:
       "You're the reason I'm still here, and the reason I always get back up when things go wrong.",

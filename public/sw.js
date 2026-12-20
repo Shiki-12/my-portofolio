@@ -1,5 +1,5 @@
 /* Versioned Service Worker for Fatar Gaza Next.js Portfolio */
-const CACHE_NAME = "miku-porto-anim-v9";
+const CACHE_NAME = "miku-porto-anim-v10";
 const SHELL_URLS = [
   "/",
   "/favicon.ico",

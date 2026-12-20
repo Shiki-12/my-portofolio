@@ -112,11 +112,11 @@ export default function AboutSection({ activeSlide, onSlideChange }: AboutSectio
         <div
           id="about-slider-viewport"
           className="about-slider-viewport"
-          tabIndex={0}
-          aria-roledescription="carousel"
-          aria-label="About Me and My Favorite Person slides"
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
+          tabIndex={isEnabled ? 0 : undefined}
+          aria-roledescription={isEnabled ? "carousel" : undefined}
+          aria-label={isEnabled ? "About Me and My Favorite Person slides" : undefined}
+          onTouchStart={isEnabled ? handleTouchStart : undefined}
+          onTouchEnd={isEnabled ? handleTouchEnd : undefined}
         >
           <div
             id="about-slider-track"
@@ -128,10 +128,10 @@ export default function AboutSection({ activeSlide, onSlideChange }: AboutSectio
             {/* Slide 1: About Me */}
             <div
               className="about-slide about-slide-me"
-              role="group"
-              aria-roledescription="slide"
-              aria-label="Slide 1 of 2: About Me"
-              aria-hidden={isEnabled && activeSlide !== 0}
+              role={isEnabled ? "group" : undefined}
+              aria-roledescription={isEnabled ? "slide" : undefined}
+              aria-label={isEnabled ? "Slide 1 of 2: About Me" : undefined}
+              aria-hidden={isEnabled && activeSlide !== 0 ? true : undefined}
             >
               <div className="about-grid">
                 <div className="about-head-group reveal-slide-left">

@@ -16,8 +16,9 @@ export const PORTFOLIO_ASSETS = {
     "/assets/img/miku_banner.webp",
     "/assets/img/icon-on-student.webp",
     "/assets/img/about-photo.webp",
-    "/assets/img/favorite.webp",
-    "/assets/img/about_her.png",
+    // Hidden while favoritePerson.enabled is false:
+    // "/assets/img/favorite.webp",
+    // "/assets/img/about_her.png",
     "/assets/img/contact.webp",
     "/assets/img/miku_card2.webp",
     "/assets/img/miku_card_tinted.webp",
